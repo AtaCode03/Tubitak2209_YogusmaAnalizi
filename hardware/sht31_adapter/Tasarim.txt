@@ -1,0 +1,10 @@
+SHT31 modülü için ayarlanabilir adaptör
+
+Referans: Trendyol ürün 1200092514, Robotnom RN-0337. İlanda PCB montaj ölçüleri doğrulanamadığı için bu parça ayarlanabilir ön tasarımdır. Aynı kenar üzerinde iki montaj deliği olan kartlara yöneliktir.
+
+Adaptör 34 × 22 × 4 mm. Üstteki yuvarlak Ø3,6 mm delik, M3 vida ve pulla mevcut standın dikey yuvasına bağlanır. Alttaki iki 2,6 mm genişliğindeki yatay yuvaya M2 vida ve pul takılır. M2 vida çapına göre kullanılabilir simetrik delik merkez aralığı yaklaşık 10–26 mm'dir. Vida çapının karta uyduğunu ve kartta aynı kenarda iki delik bulunduğunu baskıdan önce doğrula. Kart delikleri farklıysa üretim parametreleri ve gerekirse adaptör geometrisi değiştirilir.
+
+Sensör kartı yatay çubuğun altına sarkar; çubuk kartı montaj kenarından tutar. PCB'nin stand ve lehimlerle temas etmemesi için montaj noktalarında kısa yalıtkan ara pul kullan. Sensör açıklığını kapatma. Baskıda adaptörü geniş, düz yüzeyi üzerine yatır.
+
+Proje kökünden STL üretme: python -m hardware.sht31_adapter.build_adapter
+Ölçüler: --pcb-slot-width, --inner ve --outer. Tüm boyutlar mm.

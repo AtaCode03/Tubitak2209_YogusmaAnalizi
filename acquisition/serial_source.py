@@ -15,7 +15,10 @@ def serial_frames(port):
                 framer = LineFramer()
                 while device.is_open:
                     data = device.read(min(device.in_waiting or 1, 96))
-                    yield from (('line', datetime.now(timezone.utc), line) for line in framer.feed(data))
+                    # Ignore ESP32 ROM boot text and blank lines; only measurement
+                    # frames carry the explicit protocol marker.
+                    yield from (('line', datetime.now(timezone.utc), line) for line in framer.feed(data)
+                                if b'M1,' in line)
                     yield 'idle', datetime.now(timezone.utc), b''
         except (serial.SerialException, OSError):
             yield 'disconnected', datetime.now(timezone.utc), b''

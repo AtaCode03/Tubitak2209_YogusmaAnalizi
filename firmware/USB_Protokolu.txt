@@ -1,6 +1,6 @@
 ESP32 USB ölçüm protokolü
 
-30 saniyede bir 115200 baud, 8N1 seri bağlantıda tek ASCII satırı gönderilir.
+10 saniyede bir 115200 baud, 8N1 seri bağlantıda tek ASCII satırı gönderilir.
 Şema: M1,sira,calisma_ms,ortam_C,bagil_nem_yuzde,yuzey_C,bos_RAM_bayt\n
 Örnek: M1,42,1260000,10.20,88.50,9.50,184320\n
 

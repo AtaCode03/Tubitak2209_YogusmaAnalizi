@@ -1,0 +1,10 @@
+Canlı donanım denemesinde ilk gerçek ESP32 kayıtları 30 saniye aralıkla alındı. Kullanıcıyla kararlaştırılarak sensör örnekleme aralığı 10 saniyeye indirildi.
+
+Yazılım güncellemesi:
+- Firmware gönderim aralığı: 10 saniye.
+- Araştırma yapılandırmasındaki sensor_interval_seconds: 10.
+- En eski kabul edilebilir ölçüm yaşı, mevcut 2x katsayıyla 20 saniye.
+
+ESP32 firmware'i yeniden yüklendikten ve canlı alıcı tekrar başlatıldıktan sonra aralık doğrulanmalı. Bu kayıt, uygulama/deney parametresi değişikliğini sonuç raporuna aktarabilmek için tutulur.
+
+Canlı akış iyileştirmesi: kısa paket kayıplarında ve tekil geçersiz satırlarda tahmin penceresi korunur. Pencere yalnızca kart yeniden başladığında veya 60 saniyeyi aşan veri kesintisinde sıfırlanır. Alıcı yeniden başlatıldığında son kesintisiz ölçümler veritabanından yüklenerek tahmin penceresi yeniden kurulur.

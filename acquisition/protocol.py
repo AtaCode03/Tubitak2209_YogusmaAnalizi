@@ -20,6 +20,13 @@ class Packet:
 def parse_line(line, timestamp, series_id='ESP32'):
     if not line or len(line) > MAX_LINE_BYTES:
         raise ValueError('Seri satır uzunluğu geçersiz')
+    # ESP32 may emit a stray boot byte before its first framed measurement.
+    # Resynchronize only on the explicit protocol marker; validate all fields below.
+    marker = b'M1,'
+    marker_index = line.find(marker)
+    if marker_index < 0:
+        raise ValueError('Seri protokol başlangıcı bulunamadı')
+    line = line[marker_index:]
     version, sequence, uptime, air, humidity, surface, heap = line.decode('ascii').strip().split(',')
     if version != 'M1':
         raise ValueError('Protokol sürümü geçersiz')

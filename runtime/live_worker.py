@@ -52,7 +52,10 @@ def collect(frames, horizon, experiment_id=None, demo=False, frozen=None):
         config = json.loads(RESEARCH_CONFIG.read_text(encoding='utf-8'))
     else:
         horizon, selected, model, version, model_path, config = load_frozen_setup(frozen)
-    max_age = config['sensor_interval_seconds'] * config['max_measurement_age_median_multiplier']
+    configured_age = config['sensor_interval_seconds'] * config['max_measurement_age_median_multiplier']
+    # Live USB drops can skip an individual sample. Keep the rolling window
+    # through short gaps and declare a disconnect only after 60 seconds.
+    max_age = max(configured_age, 60)
     state = dict(status='waiting', demo=demo, experiment_id=experiment_id, horizon=horizon, frozen=frozen is not None, missing_packets=0,
                  rejected_packets=0, restarts=0, free_heap_bytes=None, minimum_heap_bytes=None,
                  last_received_at=None, last_sample_at=None, stream_started_at=None)
@@ -67,6 +70,15 @@ def collect(frames, horizon, experiment_id=None, demo=False, frozen=None):
             state['experiment_id'] = experiment_id
         settings = register_settings(db, selected, horizon, version, model_path)
         pipeline = Pipeline(db, experiment_id, settings, model, config['prediction_step_seconds'], max_age)
+        if not demo:
+            window_minutes = max(settings[name]['parameters']['window_minutes']
+                                 for name in ('linear', 'random_forest'))
+            cutoff = datetime.now(timezone.utc) - timedelta(minutes=window_minutes + 5)
+            history = db.execute('''SELECT id, measured_at, air_temperature_c, relative_humidity_pct,
+                surface_temperature_c, dpu_c FROM measurements
+                WHERE experiment_id=? AND measured_at>=? ORDER BY measured_at, id''',
+                                 (experiment_id, cutoff.isoformat())).fetchall()
+            state['stream_started_at'] = pipeline.restore_history(history)
         db.commit()
         save_state(status_file, state)
         try:
@@ -90,12 +102,9 @@ def collect(frames, horizon, experiment_id=None, demo=False, frozen=None):
                 try:
                     packet = parse_line(line, timestamp, 'Demo ESP32' if demo else 'ESP32')
                 except ValueError:
-                    pipeline.interrupt()
                     add_event(db, experiment_id, 'Geçersiz paket', timestamp)
                     db.commit()
                     state['rejected_packets'] += 1
-                    state['stream_started_at'] = None
-                    state['status'] = 'invalid'
                     save_state(status_file, state)
                     continue
                 restarted = previous is not None and packet.uptime_ms < previous.uptime_ms
@@ -104,22 +113,21 @@ def collect(frames, horizon, experiment_id=None, demo=False, frozen=None):
                     save_state(status_file, state)
                     continue
                 skipped = max(0, packet.sequence - previous.sequence - 1) if previous is not None and not restarted else 0
-                if restarted or skipped:
+                if restarted:
                     pipeline.interrupt()
-                    event = 'ESP32 yeniden başladı' if restarted else 'Eksik paket'
-                    add_event(db, experiment_id, event, timestamp, description=f'Atlanan sıra: {skipped}')
+                    add_event(db, experiment_id, 'ESP32 yeniden başladı', timestamp)
                     state['stream_started_at'] = None
-                    state['restarts'] += int(restarted)
+                    state['restarts'] += 1
+                elif skipped:
+                    add_event(db, experiment_id, 'Eksik paket', timestamp,
+                              description=f'Atlanan sıra: {skipped}; tahmin penceresi korundu')
                     state['missing_packets'] += skipped
                 try:
                     pipeline.ingest(timestamp, packet.measurement)
                 except MeasurementValidationError:
-                    pipeline.interrupt()
                     add_event(db, experiment_id, 'Geçersiz paket', timestamp)
                     db.commit()
                     state['rejected_packets'] += 1
-                    state['stream_started_at'] = None
-                    state['status'] = 'invalid'
                     save_state(status_file, state)
                     continue
                 db.commit()

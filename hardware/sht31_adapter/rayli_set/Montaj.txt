@@ -1,0 +1,10 @@
+SHT31 üstten geçmeli raylı set
+
+Bu iki STL aynı setin parçalarıdır. Önceki tek vidalı stand ve adaptörle karıştırılmaz.
+
+1. Dört Ø3,6 mm delikli standı geniş tabanı üzerinde bas. Dış ölçü 76 × 55 × 105 mm, taban delik merkezleri 52 × 33 mm aralıklıdır.
+2. T adaptörü geniş düz yüzü baskı tablasına oturacak şekilde bas. STL bu yönde kaydedilmiştir. Kablo pencereleri baskı yönünde geçişlidir.
+3. Adaptörün geniş ray dilini standın üstünden aşağı kaydır. Ray kanalının dibindeki dayanak adaptörün oturma yüksekliğini belirler. Rayda her yanda nominal 0,30 mm boşluk vardır. İlk baskıda geçişi zorlamadan dene. Bu üstten geçmeli sürüm sabit bir oturma yüksekliğine sahiptir.
+4. Sensör kablolarını ortadaki 13 × 5 mm pencereden geçir. Soket pencereye sığmıyorsa kabloları soketi takmadan geçir. İki yan yuvadan küçük bir kablo bağı geçirip yalıtılmış kablo demetini sabitle. Kartın ağırlığı doğrudan lehimlere veya çıplak pinlere asılmamalı. Kartı gerekirse yalıtkan kısa bir bağla mekanik olarak destekle. Sensör açıklığını kapatma.
+
+Model referans görseli temel alan bir montaj taslağıdır. Gerçek kart ve soket ölçüsü, baskı toleransı ve kutudaki sensör konumu fiziksel olarak kontrol edilmelidir.

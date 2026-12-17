@@ -1,0 +1,5 @@
+SHT31 modülünün stand uyarlaması
+Durum kaydı: 3 Aralık 2026
+
+Başvuru formu §2.1'de yer alan ortam sıcaklığı ve nem sensörü için satın alınan modül SHT31 I2C (Robotnom RN-0337). Mevcut ayarlanabilir standa bağlanan açık tip bir adaptör taslağı hazırlandı. Modülün kart ölçüleri ilanda doğrulanamadığı için delik aralığı yatay yuvalarla ayarlanır. Fiziksel uyum ve sensör yerleşimi montaj sırasında doğrulanacaktır. Bu not başvurudaki SHT45 ile fiilî donanım arasındaki değişikliği kayda geçirir.
+Referans montaja uygun ikinci sürümde stand ve T adaptör birlikte yeniden modellendi. Adaptör üstten raya girer ve dipteki dayanağa oturur. Standın dört yuvarlak taban deliği korunmuştur. T parçasındaki açıklık ve yan yuvalar kablonun yönlendirilmesi ve sabitlenmesi içindir. İki STL'nin geçişi ve yüzey bütünlüğü sayısal olarak doğrulandı. Fiziksel baskı ve kart bağlantısı henüz sınanmadı. Dosyalar: hardware/sht31_adapter/rayli_set.

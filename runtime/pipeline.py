@@ -28,6 +28,27 @@ class Pipeline:
         self.previous_time = None
         self.counts['interruptions'] += 1
 
+    def restore_history(self, rows):
+        """Prime prediction windows from already persisted live measurements."""
+        block_start = None
+        for row in rows:
+            timestamp = datetime.fromisoformat(row['measured_at']).timestamp()
+            if self.previous_time is not None and timestamp - self.previous_time > self.maximum_age:
+                self.grid.reset()
+                block_start = None
+            if block_start is None:
+                block_start = timestamp
+            values = (row['air_temperature_c'], row['relative_humidity_pct'],
+                      row['surface_temperature_c'], row['dpu_c'])
+            # Feed the stored samples to rebuild the grid, but do not create
+            # duplicate measurements or predictions while restoring state.
+            for _ in self.grid.feed(timestamp, values, row['id']):
+                pass
+            self.previous_time = timestamp
+        if block_start is None:
+            return None
+        return datetime.fromtimestamp(block_start, timezone.utc).isoformat()
+
     def ingest(self, timestamp, measurement):
         now = timestamp.timestamp()
         if self.previous_time is not None and now <= self.previous_time:

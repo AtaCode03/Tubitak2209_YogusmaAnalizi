@@ -1,6 +1,6 @@
 {
   "timezone": "UTC",
-  "sensor_interval_seconds": 30,
+  "sensor_interval_seconds": 10,
   "prediction_step_seconds": 150,
   "event_min_duration_seconds": 120,
   "alternative_event_durations_seconds": [0, 300],
