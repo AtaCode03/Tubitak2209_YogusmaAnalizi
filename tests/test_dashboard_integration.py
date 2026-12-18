@@ -29,7 +29,9 @@ class DashboardIntegrationTests(unittest.TestCase):
         os.environ['YOGUSMA_VIEWER'] = '1'
         app = AppTest.from_file(APP).run(timeout=30)
         self.assertFalse(app.exception)
-        self.assertEqual(app.sidebar.radio[0].options, ['İzleme', 'Geçmiş kayıtlar', 'Yöntem karşılaştırması'])
+        # Karşılaştırma sayfası yalnızca yerel rapor dosyası varsa görünür.
+        self.assertEqual(app.sidebar.radio[0].options[:2], ['İzleme', 'Geçmiş kayıtlar'])
+        self.assertNotIn('Deney yönetimi', app.sidebar.radio[0].options)
         self.assertEqual(app.main.radio[0].options, ['Kayıtlı deneyler'])
         app.sidebar.radio[0].set_value('Geçmiş kayıtlar').run(timeout=30)
         self.assertFalse(app.exception)
