@@ -34,8 +34,9 @@ Model ve parametre dosyaları yerel bilgisayarda hazır olmalıdır. Aynı anda 
 olmadığını kontrol edip **Yayınla** düğmesine basın. Git'in kimlik doğrulaması
 ve geçerli dalın uzak dal bağlantısı önceden ayarlanmış olmalıdır.
 Gönderim geçerli dalın bekleyen diğer commit'lerini de içerir.
-Gönderim başarısız olursa yerel kayıtlar korunur. Git durumunu kontrol edip
-bekleyen commit'i `git push` ile gönderin.
+Gönderim başarısız olursa bağlantıyı kontrol edip **Yayınla** düğmesine yeniden
+basın. Bekleyen yayın commit'i yeni ölçüm olmasa da gönderilir. Çakışma
+uyarısında önce yerel değişiklikleri ve `git stash list` çıktısını inceleyin.
 
 **Geçiş uyarısı** — Bu değişikliği çekmeden önce toplayıcıyı kapatıp
 `data/runtime/experiments.sqlite3` dosyasını depo dışına yedekleyin.

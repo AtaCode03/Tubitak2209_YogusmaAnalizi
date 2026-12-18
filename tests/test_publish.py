@@ -69,11 +69,61 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(head, self.git('rev-parse', 'HEAD'))
         self.assertEqual(head, self.git('rev-parse', 'HEAD', cwd=self.remote))
 
-    def test_push_failure(self):
+    def test_push_failure_and_retry_without_new_commit(self):
         self.repository()
         self.git('remote', 'set-url', '--push', 'origin', self.remote.parent / 'missing.git')
         self.assertFalse(publish.publish().ok)
         self.assertTrue(self.target.exists())
+        pending = self.git('rev-parse', 'HEAD')
+        self.assertNotEqual(pending, self.git('rev-parse', 'HEAD', cwd=self.remote))
+        self.git('remote', 'set-url', '--push', 'origin', self.remote)
+        self.assertTrue(publish.publish().ok)
+        self.assertEqual(pending, self.git('rev-parse', 'HEAD', cwd=self.remote))
+        self.assertEqual(pending, self.git('rev-parse', 'HEAD'))
+
+    def test_missing_upstream(self):
+        self.repository()
+        self.assertTrue(publish.publish().ok)
+        self.git('branch', '--unset-upstream')
+        result = publish.publish()
+        self.assertFalse(result.ok)
+        self.assertIn('uzak dal', result.mesaj)
+
+    def dirty_repository(self, remote_file):
+        self.repository()
+        local = self.root / 'local note'
+        local.write_text('initial')
+        self.git('add', local.name)
+        self.git('commit', '-m', 'Track note')
+        self.git('push')
+        other = self.root.parent / 'other'
+        self.git('clone', self.remote, other)
+        (other / remote_file).write_text('remote')
+        self.git('add', remote_file, cwd=other)
+        self.git('commit', '-m', 'Remote change', cwd=other)
+        self.git('push', cwd=other)
+        local.write_text('local edits')
+        return local
+
+    def test_rebase_with_dirty_tree(self):
+        local = self.dirty_repository('remote note')
+        result = publish.publish()
+        self.assertTrue(result.ok, result)
+        self.assertEqual('local edits', local.read_text())
+        self.assertEqual('remote', (self.root / 'remote note').read_text())
+        self.assertEqual(self.git('rev-parse', 'HEAD'), self.git('rev-parse', 'HEAD', cwd=self.remote))
+        self.assertEqual('initial', self.git('show', 'HEAD:local note', cwd=self.remote))
+
+    def test_autostash_conflict_preserves_local_file_and_stops_push(self):
+        local = self.dirty_repository('local note')
+        remote_head = self.git('rev-parse', 'HEAD', cwd=self.remote)
+        result = publish.publish()
+        self.assertFalse(result.ok, result)
+        self.assertIn('çakıştı', result.mesaj)
+        self.assertEqual('local edits', local.read_text())
+        self.assertEqual('', self.git('ls-files', '-u'))
+        self.assertEqual('local edits', self.git('show', 'stash@{0}:local note'))
+        self.assertEqual(remote_head, self.git('rev-parse', 'HEAD', cwd=self.remote))
 
     def test_rebase_and_conflict(self):
         self.repository()
