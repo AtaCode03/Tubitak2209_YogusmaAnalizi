@@ -17,11 +17,14 @@ from core.physics import calculate_measurement
 from core.validation import MeasurementValidationError
 from offline.freeze_configuration import DEFAULT_FROZEN, sha256
 from offline.split_data import RESEARCH_CONFIG
+from runtime import collector
+from runtime.mode import is_viewer
 from runtime.live_worker import DEMO_DB, DEMO_STATE, LIVE_STATE
 from runtime.sources import experiment_database
 from runtime.timeutil import TR, format_tr, to_tr, utc_bounds
 from runtime.worker import DEFAULT_REPLAY_DATABASE, ROOT
-from storage.database import connect, initialize
+from storage import publish
+from storage.database import DEFAULT_DATABASE, connect, initialize
 from storage.export_csv import export_experiment
 from storage.repositories import add_event, create_experiment, finish_experiment, mark_first_display
 
@@ -132,8 +135,10 @@ def status_band(name, status, timestamp, tone='idle'):
 
 def monitor():
     source, selection = st.columns([3, 2])
-    mode = source.radio('İzleme kaynağı', ('Kayıtlı deneyler', 'Kayıt oynatma', 'Canlı USB', 'Canlı akış denemesi'),
-                        horizontal=True)
+    modes = ['Kayıtlı deneyler']
+    if not is_viewer():
+        modes.extend(['Kayıt oynatma', 'Canlı USB', 'Canlı akış denemesi'])
+    mode = source.radio('İzleme kaynağı', modes, horizontal=True)
     if mode in ('Canlı USB', 'Canlı akış denemesi'):
         live_view(demo=mode == 'Canlı akış denemesi')
         return
@@ -158,7 +163,7 @@ def monitor():
 
 @st.fragment(run_every=5)
 def live_view(demo):
-    path, database = (DEMO_STATE, DEMO_DB) if demo else (LIVE_STATE, experiment_database())
+    path, database = (DEMO_STATE, DEMO_DB) if demo else (LIVE_STATE, DEFAULT_DATABASE)
     name = 'Benzetim' if demo else 'Canlı USB'
     try:
         state = json.loads(path.read_text(encoding='utf-8'))
@@ -340,7 +345,7 @@ def playback(database, experiment_id, measurements, predictions, name, recorded)
 
         timestamp = timeline[st.session_state[cursor] - 1]
         status = 'Oynatılıyor' if scheduled else 'Duraklatıldı'
-        status_band(name, f'Yerel kayıt · {status}', to_tr(timestamp), 'ok' if scheduled else 'idle')
+        status_band(name, f'Kayıt · {status}', to_tr(timestamp), 'ok' if scheduled else 'idle')
         controls = st.columns(4)
         controls[0].button('Duraklat' if st.session_state[running] else 'Oynat', on_click=toggle,
                            key=f'{prefix}-play', disabled=len(timeline) < 2)
@@ -391,37 +396,139 @@ def playback(database, experiment_id, measurements, predictions, name, recorded)
     render()
 
 
+def finish_and_publish(experiment_id):
+    with connect(DEFAULT_DATABASE) as db:
+        closed = finish_experiment(db, experiment_id, datetime.now(timezone.utc))
+    if not closed:
+        return False, 'Deney zaten kapalı veya bulunamadı. Yayın yapılmadı.'
+    try:
+        collector.stop(experiment_id)
+    except Exception:
+        return False, 'Deney kapandı. Toplayıcı durdurulamadı. Kontrol edip Yayınla düğmesine basın.'
+    return publish_records()
+
+
+def publish_records():
+    try:
+        return publish.publish()
+    except Exception:
+        return False, 'Yayın başarısız oldu. Yerel kayıtlar korunuyor. Yayınla düğmesiyle tekrar deneyin.'
+
+
+def remember_publication(result):
+    ok, message = result
+    st.session_state['last-publication'] = (datetime.now(TR), ok, message)
+
+
+def collector_settings(port, horizon, frozen):
+    ports, horizons = st.columns(2)
+    port = ports.text_input('Seri port', value=port)
+    choices = (5, 10, 15)
+    horizon = horizons.selectbox('Tahmin süresi (dk)', choices, index=choices.index(horizon), disabled=frozen)
+    if frozen:
+        horizons.caption('Sabitlenmiş yapılandırma kullanılacak.')
+    return port.strip().upper(), horizon
+
+
+def start_collector(experiment_id, port, horizon):
+    key = f'collector-error-{experiment_id}'
+    st.session_state[f'collector-settings-{experiment_id}'] = (port, horizon)
+    st.session_state.pop(key, None)
+    try:
+        collector.start(experiment_id, port, setup={'default_horizon_minutes': horizon})
+    except (ValueError, RuntimeError) as exc:
+        st.session_state[key] = str(exc)
+    except Exception:
+        st.session_state[key] = 'Toplayıcı başlatılamadı. Seri portu ve yerel yapılandırmayı kontrol edin.'
+
+
+@st.fragment(run_every=5)
+def collector_panel(experiment_id, default_port, default_horizon, frozen):
+    try:
+        state = collector.status()
+    except (OSError, ValueError, KeyError):
+        st.error('Toplayıcı durumu okunamadı. Yerel durum dosyasını kontrol edin.')
+        return
+    own = state.get('experiment_id') == experiment_id
+    error = st.session_state.get(f'collector-error-{experiment_id}') or (own and state['error'])
+    if error:
+        st.error(f'Hata: {error}')
+    elif own and state['running']:
+        # Durum dosyası ilk ölçümden önce de güncellenebilir.
+        try:
+            live = json.loads(LIVE_STATE.read_text(encoding='utf-8'))
+            received = live.get('last_received_at')
+            if live.get('experiment_id') != experiment_id or not received or state['age_seconds'] is None:
+                st.caption('Bağlanıyor')
+            else:
+                age = max(0, (datetime.now(TR) - to_tr(received)).total_seconds())
+                if live['status'] == 'receiving' and age <= 60:
+                    st.caption(f'Veri geliyor ({age:.0f} sn önce)')
+                else:
+                    st.warning(f'Geçerli ölçüm bekleniyor. Son veri {age:.0f} sn önce.')
+        except (OSError, ValueError, KeyError):
+            st.caption('Bağlanıyor')
+    elif state['running']:
+        st.warning(f"Toplayıcı Deney #{state['experiment_id']} için çalışıyor.")
+    else:
+        st.warning('Toplayıcı çalışmıyor. Deney açık, ölçüm alınmıyor.')
+    if not state['running']:
+        port, horizon = st.session_state.get(f'collector-settings-{experiment_id}', (default_port, default_horizon))
+        with st.form(f'restart-{experiment_id}'):
+            port, horizon = collector_settings(port, default_horizon if frozen else horizon, frozen)
+            if st.form_submit_button('Toplayıcıyı yeniden başlat'):
+                start_collector(experiment_id, port, horizon)
+                st.rerun()
+
+
 def experiments():
     st.title('Deney yönetimi')
+    st.warning('Yayın herkese açıktır: açıklama ve notlarda kişisel bilgi olmamalı.')
+    config = json.loads((ROOT / 'config/runtime.json').read_text(encoding='utf-8'))
+    default_port = config['serial_port']
+    default_horizon = config['default_horizon_minutes']
+    manifest = DEFAULT_FROZEN / 'manifest.json'
+    frozen = manifest.is_file()
+    if frozen:
+        default_horizon = json.loads(manifest.read_text(encoding='utf-8'))['selected']['selected_horizon_minutes']
     with st.form('new-experiment', border=True):
         st.subheader('Yeni deney')
         scenario = st.selectbox('Senaryo', tuple(SCENARIOS), format_func=SCENARIOS.get)
         description = st.text_input('Açıklama')
+        port, horizon = collector_settings(default_port, default_horizon, frozen)
         if st.form_submit_button('Deneyi başlat'):
-            initialize(experiment_database())
-            with connect(experiment_database()) as db:
+            initialize(DEFAULT_DATABASE)
+            with connect(DEFAULT_DATABASE) as db:
                 experiment_id = create_experiment(db, scenario, datetime.now(timezone.utc), description)
-            st.success(f'Deney #{experiment_id} açıldı.')
-    active = {row['id']: row for row in list_experiments(experiment_database()) if row['ended_at'] is None}
+            st.session_state['active-experiment'] = experiment_id
+            start_collector(experiment_id, port, horizon)
+    if st.button('Yayınla', help='Tamamlanan deneyleri herkese açık olarak yayımlar.'):
+        remember_publication(publish_records())
+    if 'last-publication' in st.session_state:
+        when, ok, message = st.session_state['last-publication']
+        notify = st.success if ok else st.warning
+        notify(f'Son yayın denemesi · {when:%d.%m.%Y %H:%M:%S} TR · {message}')
+    active = {row['id']: row for row in list_experiments(DEFAULT_DATABASE) if row['ended_at'] is None}
     if not active:
         st.info('Açık deney yok.')
         return
-    experiment_id = st.selectbox('Açık deney', tuple(active), format_func=lambda value: experiment_label(active[value]))
+    experiment_id = st.selectbox('Açık deney', tuple(active), format_func=lambda value: experiment_label(active[value]),
+                                 key='active-experiment')
     st.success(f"Deney #{experiment_id} sürüyor · {SCENARIOS.get(active[experiment_id]['scenario'], 'Deney')}")
+    collector_panel(experiment_id, default_port, default_horizon, frozen)
     with st.form('experiment-event'):
         event_choices = ['Kontrol başlangıcı'] if active[experiment_id]['scenario'] == 'control' else [
             'Kapak açıldı', 'Kapak kapatıldı', 'Ilık ürün eklendi']
         event = st.selectbox('Deney olayı', event_choices)
         note = st.text_input('Müdahale notu')
         if st.form_submit_button('Müdahaleyi kaydet'):
-            with connect(experiment_database()) as db:
+            with connect(DEFAULT_DATABASE) as db:
                 add_event(db, experiment_id, event, datetime.now(timezone.utc), description=note)
             st.success('Müdahale kaydedildi.')
     if st.button('Deneyi bitir'):
-        with connect(experiment_database()) as db:
-            finish_experiment(db, experiment_id, datetime.now(timezone.utc))
+        remember_publication(finish_and_publish(experiment_id))
         st.rerun()
-    with connect(experiment_database()) as db:
+    with connect(DEFAULT_DATABASE) as db:
         events = db.execute('''SELECT started_at, event_type, description FROM experiment_events
             WHERE experiment_id=? ORDER BY started_at DESC, id DESC''', (experiment_id,)).fetchall()
     if events:
@@ -434,7 +541,7 @@ def experiments():
 
 def history():
     st.title('Geçmiş kayıtlar')
-    source = st.radio('Kayıt kaynağı', ['Oynatma', 'Deney'], horizontal=True)
+    source = st.radio('Kayıt kaynağı', ['Deney'] if is_viewer() else ['Oynatma', 'Deney'], horizontal=True)
     path = DEFAULT_REPLAY_DATABASE if source == 'Oynatma' else experiment_database()
     load_rows, format_label = (list_replays, replay_label) if source == 'Oynatma' else (list_experiments, experiment_label)
     rows = {row['id']: row for row in load_rows(path)}
