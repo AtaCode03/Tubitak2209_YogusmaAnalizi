@@ -18,6 +18,30 @@ Set-Location 'E:\Tübitak\yogusma'
 Arayüz: http://127.0.0.1:8501. Durdurmak için terminalde Ctrl+C.
 Alternatif başlatıcı: `start.ps1`.
 
+## Canlı site kurulumu
+
+1. Streamlit Community Cloud'da GitHub deposunu, yayın yapılacak dalı ve giriş dosyası olarak `app.py` dosyasını seçin.
+2. **Advanced settings** altında Python 3.11'i seçin. **Secrets** alanının en üst düzeyine `YOGUSMA_VIEWER = "1"` yazıp uygulamayı dağıtın.
+3. Site `published/experiments.sqlite3` içindeki bitmiş deneyleri gösterir. Seçilen dala yapılan her push ile site otomatik güncellenir.
+
+Yerel bilgisayarda `YOGUSMA_VIEWER` ayarını boş bırakın. ESP32'yi bağlayın ve
+`config/runtime.json` içindeki seri portu (varsayılan `COM6`) kontrol edin.
+**Deney yönetimi** ekranında deney başlatıldığında toplayıcı otomatik açılır.
+Sabitlenmiş yapılandırma varsa onu, yoksa varsayılan 15 dakikalık tahmin süresini kullanır.
+Model ve parametre dosyaları yerel bilgisayarda hazır olmalıdır. Aynı anda elle ikinci bir alıcı başlatmayın.
+
+**Deneyi bitir** ile kaydı kapatın. Açıklamalarda ve olay notlarında kişisel bilgi
+olmadığını kontrol edip **Yayınla** düğmesine basın. Git'in kimlik doğrulaması
+ve geçerli dalın uzak dal bağlantısı önceden ayarlanmış olmalıdır.
+Gönderim geçerli dalın bekleyen diğer commit'lerini de içerir.
+Gönderim başarısız olursa yerel kayıtlar korunur. Git durumunu kontrol edip
+bekleyen commit'i `git push` ile gönderin.
+
+**Geçiş uyarısı** — Bu değişikliği çekmeden önce toplayıcıyı kapatıp
+`data/runtime/experiments.sqlite3` dosyasını depo dışına yedekleyin.
+Git takibinden çıkarılan dosya güncelleme sırasında silinebilir. Güncellemeden
+sonra yedeği aynı yere geri koyun. `dc50ecc` yalnızca o commit'teki kayıtları içerir.
+
 ## Doğrulama
 
 ```powershell

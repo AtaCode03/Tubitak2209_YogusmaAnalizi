@@ -1,0 +1,9 @@
+19.12.2026
+
+Başvuruda anlatılan deney izleme akışına, yerel kayıt ve uzaktan inceleme için aşağıdaki düzenlemeler eklendi.
+
+- Deney ve ölçüm saatleri ekranda Türkiye saatine göre gösterilir. Veritabanındaki UTC kayıtları korunur.
+- Deney başlatıldığında USB alıcısı otomatik çalışır. Deney bitirildiğinde alıcı durur.
+- Bitmiş deneyler ayrı bir SQLite dosyasına aktarılır. Yayınla düğmesiyle bu dosya Git üzerinden canlı siteye gönderilir. Açık deneylerin ölçümleri yayına girmez.
+
+Bu not, uygulama akışındaki farklılıkları sonuç raporuna aktarabilmek için tutulur.
