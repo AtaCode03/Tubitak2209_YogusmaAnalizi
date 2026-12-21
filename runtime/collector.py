@@ -13,7 +13,7 @@ from threading import Lock
 
 from offline.freeze_configuration import DEFAULT_FROZEN
 from runtime.live_worker import LIVE_STATE, save_state
-from storage.database import ROOT
+from storage.database import DEFAULT_DATABASE, ROOT, connect
 
 STATE = LIVE_STATE.with_name('collector.json')
 _LOCK = Lock()
@@ -69,7 +69,17 @@ def _running(record, probe):
         return False
     if _child and _child.pid == record['pid'] and _child.poll() is not None:
         return False
-    token = probe(record['pid'])
+    try:
+        token = probe(record['pid'])
+    except PermissionError:
+        # Windows may reuse a finished collector's PID for an unrelated process.
+        # A finished experiment cannot own an active collector.
+        with connect(DEFAULT_DATABASE) as db:
+            row = db.execute('SELECT ended_at FROM experiments WHERE id=?',
+                             (record['experiment_id'],)).fetchone()
+        if row is None or row['ended_at'] is not None:
+            return False
+        raise
     return bool(token and token == record['token'])
 
 
