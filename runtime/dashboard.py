@@ -229,7 +229,8 @@ def live_view(demo):
             with connect(database) as db:
                 for id_ in shown:
                     mark_first_display(db, id_, datetime.now(timezone.utc))
-    measurement_chart(measurements, predictions, current['measured_at'], 'DPU ve uyarılar')
+    measurement_chart(measurements, predictions, current['measured_at'], 'DPU ve uyarılar',
+                      events=chart_events(database, state['experiment_id']))
 
 
 def forecast_cards(decisions, waiting, waiting_detail, decision_time):
@@ -271,8 +272,36 @@ def draw_chart(chart):
     st.altair_chart(chart, width='stretch')
 
 
-def measurement_chart(measurements, predictions, timestamp, view, count=None):
+def chart_events(database, experiment_id):
+    with connect(database) as db:
+        return [dict(row) for row in db.execute('''SELECT started_at, event_type, description
+            FROM experiment_events WHERE experiment_id=? ORDER BY started_at, id''', (experiment_id,))]
+
+
+def event_overlay(events, start, stop):
+    rows = [{'Zaman': to_tr(event['started_at']).replace(tzinfo=None),
+             'Müdahale': event['event_type'], 'Not': event['description'], 'Sıra': i % 3}
+            for i, event in enumerate(events) if start <= event['started_at'] <= stop]
+    if not rows:
+        return None
+    data = pd.DataFrame(rows)
+    tooltip = [alt.Tooltip('Zaman:T', title='TR', format='%d.%m %H:%M:%S'), 'Müdahale:N', 'Not:N']
+    rules = alt.Chart(data).mark_rule(color='#AD350B', strokeDash=[3, 3], strokeWidth=2).encode(
+        x=time_axis(), tooltip=tooltip)
+    layers = rules
+    for level in range(3):
+        subset = data[data['Sıra'] == level]
+        if subset.empty:
+            continue
+        labels = alt.Chart(subset).mark_text(align='left', dx=4, fontSize=11, color='#AD350B').encode(
+            x=time_axis(), y=alt.value(12 + 15 * level), text='Müdahale:N', tooltip=tooltip)
+        layers += labels
+    return layers
+
+
+def measurement_chart(measurements, predictions, timestamp, view, count=None, events=()):
     frame = chart_frame(measurements, count if count is not None else len(measurements))
+    overlay = event_overlay(events, measurements[0]['measured_at'], timestamp)
     cursor = alt.Chart(pd.DataFrame({'Zaman': [to_tr(timestamp).replace(tzinfo=None)]})).mark_rule(
         color='#23494C', strokeDash=[4, 4], strokeWidth=1.4).encode(x=time_axis())
     if view == 'DPU ve uyarılar':
@@ -295,6 +324,8 @@ def measurement_chart(measurements, predictions, timestamp, view, count=None):
                 tooltip=[alt.Tooltip('Yöntem:N'), alt.Tooltip('Zaman:T', title='TR', format='%d.%m %H:%M:%S'),
                          alt.Tooltip('Süre:Q', title='Tahmin süresi (dk)')])
             layers += markers
+        if overlay is not None:
+            layers += overlay
         draw_chart(layers)
         st.caption('Sıfır çizgisi mevcut risk sınırı. İşaretler yöntemlerin geçmiş uyarılarını gösterir.')
         return
@@ -308,7 +339,10 @@ def measurement_chart(measurements, predictions, timestamp, view, count=None):
         detail='Kesit:N', color=alt.Color('Seri:N', title=None, scale=alt.Scale(range=['#007568', '#B55429', '#6743A4'])),
         tooltip=[alt.Tooltip('Zaman:T', title='TR', format='%d.%m %H:%M:%S'), 'Seri:N',
                  alt.Tooltip('Ölçüm:Q', format='.2f')])
-    draw_chart(trend + cursor)
+    layers = trend + cursor
+    if overlay is not None:
+        layers += overlay
+    draw_chart(layers)
 
 
 def playback(database, experiment_id, measurements, predictions, name, recorded):
@@ -316,7 +350,9 @@ def playback(database, experiment_id, measurements, predictions, name, recorded)
     grouped = {}
     for prediction in predictions:
         grouped.setdefault(prediction['predicted_at'], []).append(prediction)
-    timeline = sorted(set(measurement_times) | grouped.keys())
+    events = chart_events(database, experiment_id)
+    event_times = {event['started_at'] for event in events if event['started_at'] >= measurement_times[0]}
+    timeline = sorted(set(measurement_times) | grouped.keys() | event_times)
     warning_steps = [i for i, tick in enumerate(timeline) if any(row['risk'] for row in grouped.get(tick, ()))]
     epochs = [datetime.fromisoformat(value).timestamp() for value in measurement_times]
     gaps = [b - a for a, b in zip(epochs, epochs[1:]) if b > a]
@@ -391,7 +427,7 @@ def playback(database, experiment_id, measurements, predictions, name, recorded)
         st.subheader('Ölçüm grafiği')
         view = st.radio('Gösterilecek ölçüm', ('DPU ve uyarılar', 'Sıcaklıklar', 'Bağıl nem'), horizontal=True,
                         key=f'{prefix}-chart')
-        measurement_chart(measurements[max(0, index - 119):index + 1], predictions, timestamp, view, index + 1)
+        measurement_chart(measurements[max(0, index - 119):index + 1], predictions, timestamp, view, index + 1, events)
 
     render()
 
