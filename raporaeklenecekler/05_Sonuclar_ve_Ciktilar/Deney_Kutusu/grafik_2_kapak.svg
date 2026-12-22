@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 938" width="900" height="938" role="img" font-family="Segoe UI, Arial, sans-serif"><title>Kapak açılması denemelerinde DPU</title><rect width="100%" height="100%" fill="#ffffff"/><text x="20.0" y="26.0" font-size="16" fill="#0b0b0b" text-anchor="start" font-weight="600">Kapak açılması denemelerinde DPU</text>
+<text x="20.0" y="45.0" font-size="12" fill="#52514e" text-anchor="start" font-weight="normal">Yatay eksen: ilk ölçümden itibaren dakika. Dikey eksen: DPU (°C). Kırmızı çizgi: DPU = 0. Kopuk çizgi: veri boşluğu.</text>
+<text x="56.0" y="78.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Deney 3 · Kapak açılması senaryosu</text>
+<text x="880.0" y="78.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">17.12.2026 15:30:57 TR · Ön deneme</text>
+<line x1="56" x2="880" y1="225.0" y2="225.0" stroke="#d03b3b" stroke-width="1"/>
+<text x="48.0" y="229.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">0</text>
+<line x1="56" x2="880" y1="193.8" y2="193.8" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="197.8" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">5</text>
+<line x1="56" x2="880" y1="162.5" y2="162.5" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="166.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">10</text>
+<line x1="56" x2="880" y1="131.2" y2="131.2" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="135.2" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">15</text>
+<line x1="56" x2="880" y1="100.0" y2="100.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="104.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">20</text>
+<text x="56.0" y="265.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">0</text>
+<text x="293.7" y="265.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">5</text>
+<text x="531.4" y="265.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">10</text>
+<text x="769.2" y="265.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">15</text>
+<rect x="201.7" y="100.0" width="94.5" height="150" fill="#eda100" fill-opacity="0.35"/>
+<text x="197.7" y="111.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">Kapak açık 119 sn</text>
+<polyline points="56.0,155.8 63.9,155.9 71.8,156.3 79.8,156.2 87.7,156.3 95.6,156.2 103.5,156.4 111.5,156.6 119.4,156.8 127.3,156.9 135.2,156.5 143.2,157.1 151.1,157.1 159.0,156.8 166.9,156.9 174.9,157.0 182.8,156.6 190.7,157.1 198.6,156.8 206.6,154.8 214.5,152.6 222.4,151.9 230.3,154.1 238.3,153.8 246.2,153.7 254.1,153.8 262.0,153.6 270.0,153.7 277.9,154.0 285.8,154.6 293.7,154.5 301.6,154.6" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="325.4,154.4 333.3,154.7 341.3,154.6 349.2,155.1 357.1,155.3 365.0,155.8 373.0,155.9 380.9,156.1 388.8,156.3" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="56.0" y="296.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Deney 9 · #2.1 tekrar</text>
+<text x="880.0" y="296.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">20.12.2026 22:57:53 TR · Yetersiz kayıt</text>
+<line x1="56" x2="880" y1="443.0" y2="443.0" stroke="#d03b3b" stroke-width="1"/>
+<text x="48.0" y="447.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">0</text>
+<line x1="56" x2="880" y1="411.8" y2="411.8" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="415.8" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">5</text>
+<line x1="56" x2="880" y1="380.5" y2="380.5" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="384.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">10</text>
+<line x1="56" x2="880" y1="349.2" y2="349.2" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="353.2" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">15</text>
+<line x1="56" x2="880" y1="318.0" y2="318.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="322.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">20</text>
+<text x="56.0" y="483.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">0</text>
+<text x="293.7" y="483.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">5</text>
+<text x="531.4" y="483.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">10</text>
+<text x="769.2" y="483.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">15</text>
+<rect x="191.5" y="318.0" width="21.3" height="150" fill="#eda100" fill-opacity="0.35"/>
+<text x="187.5" y="329.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">Kapak açık 27 sn</text>
+<rect x="497.3" y="318.0" width="18.5" height="150" fill="#eda100" fill-opacity="0.35"/>
+<text x="493.3" y="329.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">Kapak açık 23 sn</text>
+<polyline points="56.0,354.5 63.9,354.7 71.8,355.1 79.8,355.5 87.7,356.4 95.6,357.0 111.5,358.3 119.4,358.6 127.3,359.9 135.2,360.5 143.2,361.0 151.1,361.7 159.0,362.2 166.9,362.8 174.9,363.0 182.8,364.1 190.7,364.5 198.6,374.7 206.6,382.5 214.5,385.7 222.4,386.9 230.3,385.2 238.3,382.3 246.2,379.5 254.1,377.5 262.0,375.5 270.0,374.3 277.9,373.3 285.8,372.9 293.7,372.6 301.6,372.5 309.6,372.4 317.5,372.7" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="341.3,373.3 349.2,373.3 357.1,373.6 365.0,373.5 373.0,373.9 380.9,374.2 388.8,374.5 396.7,374.8 404.7,374.7 412.6,374.7 420.5,375.6 428.4,375.7 436.4,376.0 444.3,375.7 460.1,376.4 468.1,376.1 476.0,376.5 483.9,376.2 491.8,376.7 499.8,377.8 507.7,388.7 515.6,396.0 523.5,399.7 531.4,398.4 539.4,395.9 555.2,390.9 571.1,387.1 579.0,385.2 586.9,383.9 594.8,382.8 602.8,382.5 610.7,381.7 618.6,381.1 626.5,381.1 642.4,380.4 658.2,380.6 666.2,380.4 674.1,380.6 682.0,380.7" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="56.0" y="514.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Deney 10 · #2.2</text>
+<text x="880.0" y="514.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">20.12.2026 23:12:23 TR · Yetersiz kayıt</text>
+<line x1="56" x2="880" y1="661.0" y2="661.0" stroke="#d03b3b" stroke-width="1"/>
+<text x="48.0" y="665.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">0</text>
+<line x1="56" x2="880" y1="629.8" y2="629.8" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="633.8" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">5</text>
+<line x1="56" x2="880" y1="598.5" y2="598.5" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="602.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">10</text>
+<line x1="56" x2="880" y1="567.2" y2="567.2" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="571.2" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">15</text>
+<line x1="56" x2="880" y1="536.0" y2="536.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="540.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">20</text>
+<text x="56.0" y="701.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">0</text>
+<text x="293.7" y="701.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">5</text>
+<text x="531.4" y="701.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">10</text>
+<text x="769.2" y="701.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">15</text>
+<rect x="176.7" y="536.0" width="14.8" height="150" fill="#eda100" fill-opacity="0.35"/>
+<text x="172.7" y="547.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">Kapak açık 19 sn</text>
+<rect x="422.5" y="536.0" width="36.1" height="150" fill="#eda100" fill-opacity="0.35"/>
+<text x="418.5" y="547.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">Kapak açık 46 sn</text>
+<polyline points="56.0,599.1 63.9,598.9 71.8,598.9 79.8,599.1 87.7,599.4 95.6,599.7 103.5,599.5 111.5,599.1 119.4,599.3 127.3,599.2 135.2,599.4 143.2,599.3 151.1,599.2 159.0,599.0 166.9,599.2 174.9,599.6 182.8,606.3 198.6,619.8 206.6,620.3 214.5,619.0 230.3,613.4 238.3,611.1 246.2,609.8 254.1,608.3 262.0,606.8 270.0,606.3 277.9,605.6 285.8,604.9 293.7,604.3 301.6,604.0 309.6,603.8 317.5,603.3 325.4,603.6 333.3,603.4 341.3,603.2 349.2,603.0 357.1,602.8 365.0,602.7 373.0,602.8 380.9,602.6 388.8,603.0 396.7,603.0 404.7,602.8 412.6,602.6 420.5,602.5 428.4,609.8 436.4,618.5 452.2,622.7 460.1,623.0 468.1,621.4 476.0,620.2 483.9,618.8 491.8,617.3 499.8,616.1 507.7,614.7 515.6,613.2 531.4,611.2 539.4,610.2 547.3,609.5 555.2,608.6 563.1,608.0 571.1,607.8 579.0,607.4 586.9,606.9 594.8,606.9 602.8,606.2 610.7,606.5 618.6,606.3 626.5,606.1 634.5,605.7 642.4,605.5 650.3,605.2 658.2,605.3 666.2,605.1 674.1,605.5 682.0,605.8 689.9,605.5 697.9,605.0 705.8,604.6 713.7,605.3 721.6,605.0 729.6,604.6 737.5,604.4 745.4,604.1 753.3,603.9 761.3,604.4 769.2,605.2 777.1,605.0 785.0,605.0 792.9,604.8" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="56.0" y="732.0" font-size="13" fill="#0b0b0b" text-anchor="start" font-weight="600">Deney 12 · #2.3 tekrar</text>
+<text x="880.0" y="732.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">21.12.2026 22:20:11 TR · Yetersiz kayıt</text>
+<line x1="56" x2="880" y1="879.0" y2="879.0" stroke="#d03b3b" stroke-width="1"/>
+<text x="48.0" y="883.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">0</text>
+<line x1="56" x2="880" y1="847.8" y2="847.8" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="851.8" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">5</text>
+<line x1="56" x2="880" y1="816.5" y2="816.5" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="820.5" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">10</text>
+<line x1="56" x2="880" y1="785.2" y2="785.2" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="789.2" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">15</text>
+<line x1="56" x2="880" y1="754.0" y2="754.0" stroke="#e1e0d9" stroke-width="1"/>
+<text x="48.0" y="758.0" font-size="11" fill="#52514e" text-anchor="end" font-weight="normal">20</text>
+<text x="56.0" y="919.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">0</text>
+<text x="293.7" y="919.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">5</text>
+<text x="531.4" y="919.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">10</text>
+<text x="769.2" y="919.0" font-size="11" fill="#52514e" text-anchor="middle" font-weight="normal">15</text>
+<rect x="380.1" y="754.0" width="27.0" height="150" fill="#eda100" fill-opacity="0.35"/>
+<text x="376.1" y="765.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">Kapak açık 34 sn</text>
+<rect x="782.5" y="754.0" width="64.4" height="150" fill="#eda100" fill-opacity="0.35"/>
+<text x="778.5" y="765.0" font-size="11" fill="#0b0b0b" text-anchor="end" font-weight="normal">Kapak açık 81 sn</text>
+<polyline points="56.0,775.0 63.8,775.2 71.7,774.7 79.7,776.4 87.6,777.2 95.5,777.6 111.4,777.4 119.3,777.4 127.2,777.8 135.1,777.8 143.1,777.8 151.0,778.1 158.9,778.0 166.8,778.6 174.7,778.7 182.7,779.1 190.6,779.6 198.5,780.3 206.4,780.8 214.4,780.9 222.3,781.3 230.2,781.5 238.1,781.5 246.1,781.4 254.0,781.8 261.9,782.3 277.8,783.2 285.7,783.3 293.6,783.3 301.5,783.3 309.5,783.5 317.4,784.0 325.3,783.8 333.2,783.5 341.2,784.2 349.1,784.3 357.0,784.5 364.9,784.7 372.9,785.1 380.8,785.6 388.7,801.1 396.6,819.0 404.5,826.6 412.5,830.9 420.4,833.8 428.3,832.8 436.2,829.3 444.2,824.7 452.1,819.8 460.0,816.2 467.9,812.3 475.9,809.4 483.8,806.4 491.7,804.1 499.6,802.1 507.6,799.7 515.5,798.4 523.4,797.3 531.3,796.5 539.3,795.7 547.2,795.2 555.1,794.7 563.0,794.6 571.0,794.2 586.8,794.3 594.7,794.1 602.7,794.2 610.6,794.0 618.5,794.0 626.4,794.0 634.4,794.0 642.3,793.9 650.2,794.5 658.1,794.4 666.0,794.6 674.0,794.4 681.9,794.9 689.8,794.9 697.7,795.2 705.7,795.2 713.6,795.4 721.5,795.1 729.4,795.3 737.4,795.4 745.3,795.9 753.2,796.1 761.1,796.0 769.1,796.6 777.0,797.0 784.9,796.9 792.8,812.3 800.8,825.3 808.7,830.8 816.6,854.4 824.5,880.6 832.5,897.1 840.4,896.4 848.3,895.1 856.2,893.4 864.2,892.0 872.1,891.0 880.0,890.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>

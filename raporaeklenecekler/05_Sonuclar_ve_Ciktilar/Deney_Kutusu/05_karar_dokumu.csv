@@ -1,0 +1,10 @@
+﻿Tahmin süresi (dk);Yöntem;Beklenen adım;Kaydedilmiş karar;Karar üretilemeyen adım;Uyarı;Etiketi belirlenemeyen;Etiketi belli;Etiketi belli, ortak koşul dışında;Ortak adım
+5;Güvenlik paylı eşik;20;20;0;0;11;9;9;0
+5;Doğrusal eğim;20;3;17;0;3;0;0;0
+5;Random Forest;20;14;6;0;9;5;5;0
+10;Güvenlik paylı eşik;33;29;4;0;20;9;9;0
+10;Doğrusal eğim;33;4;29;0;4;0;0;0
+10;Random Forest;33;20;13;0;19;1;1;0
+15;Güvenlik paylı eşik;59;51;8;0;43;8;8;0
+15;Doğrusal eğim;59;7;52;0;7;0;0;0
+15;Random Forest;59;7;52;0;7;0;0;0

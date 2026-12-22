@@ -1,0 +1,10 @@
+﻿Tahmin süresi (dk);Yöntem;Deneyler;Ortak adım;TP;FP;FN;TN;Kesinlik;Duyarlılık;F1;Değerlendirilebilir olay;Önceden uyarılan oranı;Asgari süreyi sağlayan oranı;Kaçırılan olay;Yanlış alarm;Yanlış alarm süresi (sn);Erken uyarı medyanı (sn)
+5;Güvenlik paylı eşik;#5, #9, #15;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+5;Doğrusal eğim;#5, #9, #15;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+5;Random Forest;#5, #9, #15;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+10;Güvenlik paylı eşik;#6, #10, #12, #14;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+10;Doğrusal eğim;#6, #10, #12, #14;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+10;Random Forest;#6, #10, #12, #14;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+15;Güvenlik paylı eşik;#1, #2, #3, #4, #7, #13;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+15;Doğrusal eğim;#1, #2, #3, #4, #7, #13;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+15;Random Forest;#1, #2, #3, #4, #7, #13;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı

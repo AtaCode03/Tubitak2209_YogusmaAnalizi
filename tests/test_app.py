@@ -26,7 +26,7 @@ class AppTests(unittest.TestCase):
 
     def test_other_screens_open(self):
         app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / 'app.py')).run(timeout=30)
-        for page in ('Deney yönetimi', 'Geçmiş kayıtlar', 'Yöntem karşılaştırması'):
+        for page in ('Deney yönetimi', 'Geçmiş kayıtlar'):
             with self.subTest(page=page):
                 app.sidebar.radio[0].set_value(page).run(timeout=30)
                 self.assertEqual(len(app.exception), 0)

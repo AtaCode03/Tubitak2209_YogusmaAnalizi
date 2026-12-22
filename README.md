@@ -168,7 +168,7 @@ arayüz gösterimi olmadığından ilk uyarı gösterim zamanı boş kalır.
 İzleme ekranında kayıt adımları elle veya otomatik ilerletilebilir. İlk
 gösterim zamanı, uyarı ekrana çıktığında oynatma veritabanına yazılır. Deney
 yönetimi ana deney veritabanını kullanır. Geçmiş kayıtlar iki kaynağı ayrı
-gösterir. Yöntem karşılaştırması T4 doğrulama sonuçlarını gösterir.
+gösterir.
 
 ### Canlı seri akışı
 
@@ -223,8 +223,7 @@ Gerçek müdahale süreleri kaydedilip model ve ayarlar sabitlendikten sonra:
 Komut üç tahmin süresinin bağımsız sonuçlarını `data/processed/t5_evaluation`
 altına yazar. Kayıt ve olay ölçütleri, yanlış alarm dönemleri, 0/120/300
 saniyelik referans sayımları ve seçilen sürenin 24/48 saatlik eşleşmiş
-bootstrap analizleri raporda yer alır. Arayüzde T5 sekmesi yalnızca rapor
-mevcut sabitlenmiş ayarlara aitse kullanılabilir.
+bootstrap analizleri raporda yer alır.
 
 ### Deney kutusu değerlendirmesi
 
@@ -241,6 +240,18 @@ süresinde tahmin zamanı yerine ekranın ilk gösterim zamanını kullanır.
 Sonuçlar `data/processed/experiment_evaluation/experiment_report.json`
 dosyasındadır ve T5 raporundan ayrıdır. Örnekleme uygunluğu, düzenek
 yerleşimi ve fiziksel başlangıç koşulları deney notlarıyla doğrulanır.
+
+### Yayımlanan deneylerin rapor çıktıları
+
+```powershell
+.\.venv\Scripts\python.exe -m offline.report_experiments
+```
+
+Komut `published/experiments.sqlite3` dosyasını salt okunur açar, tabloları ve
+grafikleri `raporaeklenecekler/05_Sonuclar_ve_Ciktilar/Deney_Kutusu` altında
+yeniden üretir. Model eğitmez ve kaydedilmiş tahminleri değiştirmez. Aynı
+klasördeki `Bulgular.md` elle yazılmıştır. Yeni deney eklendiğinde metin de
+gözden geçirilmelidir.
 
 Araştırma ayarları `config/research.json` içinde tutulur. Ortak tahmin süresi
 ve asgari müdahale süresi henüz seçilmediği için null bırakılmıştır.

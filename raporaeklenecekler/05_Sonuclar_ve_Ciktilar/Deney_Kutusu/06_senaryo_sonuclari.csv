@@ -1,0 +1,31 @@
+﻿Senaryo;Tahmin süresi (dk);Yöntem;Deneyler;Ortak adım;TP;FP;FN;TN;Kesinlik;Duyarlılık;F1;Değerlendirilebilir olay;Önceden uyarılan oranı;Asgari süreyi sağlayan oranı;Kaçırılan olay;Yanlış alarm;Yanlış alarm süresi (sn);Erken uyarı medyanı (sn)
+Müdahalesiz kontrol;5;Güvenlik paylı eşik;#5;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Müdahalesiz kontrol;5;Doğrusal eğim;#5;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Müdahalesiz kontrol;5;Random Forest;#5;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Müdahalesiz kontrol;10;Güvenlik paylı eşik;#6;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Müdahalesiz kontrol;10;Doğrusal eğim;#6;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Müdahalesiz kontrol;10;Random Forest;#6;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Müdahalesiz kontrol;15;Güvenlik paylı eşik;#1, #2;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Müdahalesiz kontrol;15;Doğrusal eğim;#1, #2;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Müdahalesiz kontrol;15;Random Forest;#1, #2;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Kapak açılması;5;Güvenlik paylı eşik;#9;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Kapak açılması;5;Doğrusal eğim;#9;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Kapak açılması;5;Random Forest;#9;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Kapak açılması;10;Güvenlik paylı eşik;#10, #12;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Kapak açılması;10;Doğrusal eğim;#10, #12;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Kapak açılması;10;Random Forest;#10, #12;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Kapak açılması;15;Güvenlik paylı eşik;#3;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Kapak açılması;15;Doğrusal eğim;#3;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Kapak açılması;15;Random Forest;#3;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Ilık ürün eklenmesi;5;Güvenlik paylı eşik;#15;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Ilık ürün eklenmesi;5;Doğrusal eğim;#15;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Ilık ürün eklenmesi;5;Random Forest;#15;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Ilık ürün eklenmesi;10;Güvenlik paylı eşik;#14;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Ilık ürün eklenmesi;10;Doğrusal eğim;#14;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Ilık ürün eklenmesi;10;Random Forest;#14;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Ilık ürün eklenmesi;15;Güvenlik paylı eşik;#4, #13;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Ilık ürün eklenmesi;15;Doğrusal eğim;#4, #13;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Ilık ürün eklenmesi;15;Random Forest;#4, #13;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Senaryosu belirsiz;15;Güvenlik paylı eşik;#7;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Senaryosu belirsiz;15;Doğrusal eğim;#7;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
+Senaryosu belirsiz;15;Random Forest;#7;0;0;0;0;0;hesaplanamadı;hesaplanamadı;hesaplanamadı;0;hesaplanamadı;hesaplanamadı;0;0;0;hesaplanamadı
