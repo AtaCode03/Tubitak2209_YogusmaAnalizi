@@ -3,7 +3,6 @@
 import argparse
 import csv
 import json
-import re
 import sqlite3
 from contextlib import closing
 from datetime import datetime
@@ -32,6 +31,9 @@ OUTPUT = ROOT / 'raporaeklenecekler/05_Sonuclar_ve_Ciktilar/Deney_Kutusu'
 METHODS = {'threshold': 'Güvenlik paylı eşik', 'linear': 'Doğrusal eğim', 'random_forest': 'Random Forest'}
 SCENARIOS = {'control': 'Müdahalesiz kontrol', 'lid_open': 'Kapak açılması', 'warm_product': 'Ilık ürün eklenmesi',
              'unclear': 'Senaryosu belirsiz'}
+# Proje ekibinin 22.12.2026 tarihli beyanı; özgün veritabanı kaydı değiştirilmez.
+PILOTS = {1, 2, 3, 4}
+CONFIRMED_SCENARIOS = {7: 'control'}
 BEFORE, AFTER, LID_TARGET, REPETITIONS = 900, 1200, 15, 3
 # Alış zamanındaki mikrosaniyelik oynama, tek paket kaybını (tam iki aralık) rastgele
 # boşluk saydırmasın diye iki kat sınırına aralığın %5'i kadar pay eklenir.
@@ -87,14 +89,14 @@ def negative_runs(blocks):
 
 
 def suitability(experiment, raw, blocks, actions):
-    pilot = re.search(r'#\d|\b\d\.\d', experiment['description']) is None
+    pilot = experiment['id'] in PILOTS
+    scenario, reasons = CONFIRMED_SCENARIOS.get(experiment['id'], experiment['scenario']), []
     result = dict(pilot=pilot, before=None, after=None, baseline_dpu=None, longest=0, intervention=None)
     if not raw:
-        return dict(result, decision='Ölçümsüz kayıt', scenario=experiment['scenario'],
+        return dict(result, decision='Ölçümsüz kayıt', scenario=scenario,
                     reasons=['Hiç ölçüm yok; süre '
                              f"{seconds(experiment['ended_at']) - seconds(experiment['started_at']):.0f} sn"])
     result['longest'] = max(block[-1].timestamp - block[0].timestamp for block in blocks)
-    scenario, reasons = experiment['scenario'], []
     start = next((t for kind, t in actions if kind == ('add' if scenario == 'warm_product' else 'open')), None)
     if scenario == 'control':
         if actions:
@@ -102,6 +104,8 @@ def suitability(experiment, raw, blocks, actions):
         if result['longest'] < BEFORE + AFTER:
             reasons.append(f"En uzun kesintisiz bölüm {text(result['longest'] / 60, 1)} dk (<35 dk)")
         reasons.append('Kontrol başlangıcı işaretlenmemiş')
+        if scenario != experiment['scenario']:
+            reasons.append(f"Kayıtta '{SCENARIOS[experiment['scenario']]}' seçilmiş; kontrol olduğunu proje ekibi doğruladı")
     elif start is None:
         scenario = 'unclear'
         reasons.append(f"Senaryo '{SCENARIOS[experiment['scenario']]}' seçilmiş, müdahale kaydı yok")
@@ -273,10 +277,10 @@ def build_tables(analyses, summary, strict, minimum, step):
     rows = []
     for a in analyses:
         e, s = a['experiment'], a['suitability']
-        rows.append((e['id'], e['description'], SCENARIOS[e['scenario']], tr(seconds(e['started_at'])), len(a['raw']),
+        rows.append((e['id'], e['description'], SCENARIOS[e['scenario']], SCENARIOS[s['scenario']], tr(seconds(e['started_at'])), len(a['raw']),
                      text((max(a['raw']) - min(a['raw'])) / 60, 1) if a['raw'] else '0', minutes(s['longest']),
                      minutes(s['before']), minutes(s['after']), a['horizon'] or '–', s['decision'], '; '.join(s['reasons'])))
-    tables['01_deney_uygunluk'] = ('Deney uygunluğu', ('Deney', 'Not', 'Kayıtlı senaryo', 'Başlangıç (TR)', 'Ölçüm',
+    tables['01_deney_uygunluk'] = ('Deney uygunluğu', ('Deney', 'Not', 'Kayıtlı senaryo', 'Değerlendirilen senaryo', 'Başlangıç (TR)', 'Ölçüm',
         'Kayıt (dk)', 'En uzun kesintisiz (dk)', 'Müdahale öncesi (dk)', 'Müdahale sonrası (dk)', 'Tahmin süresi (dk)',
         'Karar', 'Gerekçe'), rows)
     rows, short = [], []
@@ -487,12 +491,12 @@ def run(database, output, t4_report=T4_REPORT, frozen=DEFAULT_FROZEN):
     charts = {'grafik_1_kontrol': ('control', 'Müdahalesiz kontrol denemelerinde DPU'),
               'grafik_2_kapak': ('lid_open', 'Kapak açılması denemelerinde DPU'),
               'grafik_3_ilik_urun': ('warm_product', 'Ilık ürün eklenmesi denemelerinde DPU'),
-              'grafik_4_belirsiz': ('unclear', 'Müdahale kaydı bulunmayan denemede DPU')}
+              'grafik_5_belirsiz': ('unclear', 'Müdahale kaydı bulunmayan denemede DPU')}
     for name, (scenario, title) in charts.items():
         members = [a for a in measured if a['suitability']['scenario'] == scenario]
         if members:
             (output / f'{name}.svg').write_text(scenario_chart(members, title), encoding='utf-8')
-    (output / 'grafik_5_erken_uyari.svg').write_text(lead_chart(analyses), encoding='utf-8')
+    (output / 'grafik_4_erken_uyari.svg').write_text(lead_chart(analyses), encoding='utf-8')
     if sha256(database) != before:
         raise RuntimeError('Kaynak veritabanı analiz sırasında değişti')
     checks = {key: sum(a['checks'][key] for a in analyses) for key in analyses[0]['checks']}

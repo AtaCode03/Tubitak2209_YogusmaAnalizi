@@ -6,9 +6,9 @@ Durum: 22 Aralık 2026. Kaynak: `published/experiments.sqlite3` içindeki 15 den
 
 ### Deneylerin uygunluğu
 
-17–21 Aralık 2026 tarihlerinde 15 deney kaydı açılmıştır. İki kayıtta (#8 ve #11) hiç ölçüm yoktur. İlk dört kayıt ön deneme olarak değerlendirilmiştir. Kalan dokuz kaydın hiçbiri başvuruda ana denemeler için aranan, işlemden önce en az 15 dakika kesintisiz ölçüm ve işlemden sonra en az 20 dakika kayıt koşullarını birlikte sağlamamıştır. Kapak ve ılık ürün denemelerinde işlem öncesi kesintisiz süre en fazla 6,8 dakika, işlem sonrası süre en fazla 16,9 dakikadır. Bu nedenle senaryo başına hedeflenen üç bağımsız tekrar henüz tamamlanmamıştır; uygun ana deneme sayısı her senaryoda sıfırdır (Tablo 1).
+17–21 Aralık 2026 tarihlerinde 15 deney kaydı açılmıştır. İki kayıtta (#8 ve #11) hiç ölçüm yoktur. İlk dört kayıt ön denemedir. Kalan dokuz kaydın hiçbiri başvuruda ana denemeler için aranan, işlemden önce en az 15 dakika kesintisiz ölçüm ve işlemden sonra en az 20 dakika kayıt koşullarını birlikte sağlamamıştır. Kapak ve ılık ürün denemelerinde işlem öncesi kesintisiz süre en fazla 6,8 dakika, işlem sonrası süre en fazla 16,9 dakikadır. Bu nedenle senaryo başına hedeflenen üç bağımsız tekrar henüz tamamlanmamıştır; uygun ana deneme sayısı her senaryoda sıfırdır (Tablo 1).
 
-Kapak açık kalma süreleri 19 ile 119 saniye arasında değişmiş, 15 saniyelik hedef tutturulamamıştır. Ilık ürün denemelerinde kapağın açılış ve kapanış zamanları ile eklenen elmanın başlangıç sıcaklığı kaydedilmemiştir. #7 numaralı kayıt kapak senaryosu olarak açılmış, ancak kapak işlemi kaydedilmemiştir; sonuçları ayrı gösterilmiştir.
+Kapak açık kalma süreleri 19 ile 119 saniye arasında değişmiş, 15 saniyelik hedef tutturulamamıştır. Ilık ürün denemelerinde kapağın açılış ve kapanış zamanları ile eklenen elmanın başlangıç sıcaklığı kaydedilmemiştir. #7 numaralı deney kontrol denemesidir; kayıt açılırken senaryo yanlışlıkla kapak açılması seçilmiştir ve sonuçları kontrol grubunda verilmiştir. Böylece ana deneme amacıyla üç kontrol kaydı (#5, #6 ve #7) alınmıştır, ancak en uzun kesintisiz bölümleri 16,0, 18,2 ve 17,3 dakikadır; üçü de 35 dakikalık koşulu sağlamamıştır.
 
 ### Risk olayları
 
@@ -55,7 +55,7 @@ T4'te üç yöntemin F1 skoru da düşüktür. Seçilen Random Forest modelleri 
 - Olay, etiket, ortak adım ve yanlış alarm kuralları başvurunun 2.4.3 ve 2.10 bölümlerinden alınmıştır. Yalnız veritabanındaki tahminler kullanılmıştır; model eğitilmemiş, ayar seçilmemiştir. Kayıtlı ayarlar T4'te seçilenlerle aynıdır.
 - İzin verilen boşluk, medyan ölçüm aralığının iki katıdır. Tek paket kaybı tam 20 saniyelik aralık oluşturduğundan, alış zamanındaki mikrosaniyelik oynama için %5 pay eklenmiştir. Pay kaldırıldığında etiketi belli eşik kararı 26'dan 7'ye iner; risk olayı ve ortak adım sayısı yine sıfırdır (Tablo 8).
 - "Geçersiz paket" ve "ESP32 yeniden başladı" olayları ölçüm dizisini keser. "Eksik paket" ve "Veri kesintisi" olaylarının etkisi zaman boşluğuyla ölçülür.
-- #1–#4, tekrar numarası (#1.1, #2.1 gibi) taşımadıkları ve ilk gün yapıldıkları için ön deneme sayılmıştır. Bu bir çıkarımdır. Dördü ana deneme sayılsa da koşulları sağlamaz.
+- #1–#4'ün ön deneme, #7'nin kontrol denemesi olduğu proje ekibince 22 Aralık 2026'da doğrulanmıştır. Bu bilgi betikte `PILOTS` ve `CONFIRMED_SCENARIOS` olarak tutulur; veritabanındaki özgün senaryo değiştirilmemiştir ve Tablo 1'de ayrıca gösterilir.
 - Kontrol denemelerinde başlangıç işareti olmadığından 15 + 20 = 35 dakikalık kesintisiz kayıt aranmıştır.
 - Kapağın kapanması ve ürünün çıkarılması açılış ve ekleme türüyle kaydedilmiştir. Betik bunları notlardan ayırır; veritabanı değiştirilmemiştir. #10'daki üç saniye arayla girilen iki açılış tek açılış sayılmıştır.
 - #6'nın ilk dakikasında ve #13'te ürün eklendikten yaklaşık 4 dakika sonra, kayıtlı bir işlemle eşleşmeyen ani DPU düşüşleri vardır. Nedenleri kayıtlardan belirlenemez.
