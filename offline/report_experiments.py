@@ -105,7 +105,7 @@ def responses(blocks, actions):
                        last=after[-1].dpu, followed=after[-1].timestamp - start)
 
 
-def suitability(experiment, raw, blocks, actions):
+def suitability(experiment, raw, blocks, actions, after_seconds=AFTER):
     pilot = experiment['id'] in PILOTS
     scenario, reasons = CONFIRMED_SCENARIOS.get(experiment['id'], experiment['scenario']), []
     result = dict(pilot=pilot, before=None, after=None, baseline_dpu=None, longest=0, intervention=None)
@@ -118,8 +118,8 @@ def suitability(experiment, raw, blocks, actions):
     if scenario == 'control':
         if actions:
             reasons.append('Kontrolde müdahale kaydı var')
-        if result['longest'] < BEFORE + AFTER:
-            reasons.append(f"En uzun kesintisiz bölüm {text(result['longest'] / 60, 1)} dk (<35 dk)")
+        if result['longest'] < BEFORE + after_seconds:
+            reasons.append(f"En uzun kesintisiz bölüm {text(result['longest'] / 60, 1)} dk (<{(BEFORE + after_seconds) / 60:g} dk)")
         reasons.append('Kontrol başlangıcı işaretlenmemiş')
         if scenario != experiment['scenario']:
             reasons.append(f"Kayıtta '{SCENARIOS[experiment['scenario']]}' seçilmiş; kontrol olduğunu proje ekibi doğruladı")
@@ -134,8 +134,8 @@ def suitability(experiment, raw, blocks, actions):
                       after=max(0, end - start), baseline_dpu=before[-1].dpu if before else None)
         if result['before'] < BEFORE:
             reasons.append(f"Müdahale öncesi kesintisiz kayıt {text(result['before'] / 60, 1)} dk (<15 dk)")
-        if result['after'] < AFTER:
-            reasons.append(f"Müdahale sonrası kesintisiz kayıt {text(result['after'] / 60, 1)} dk (<20 dk)")
+        if result['after'] < after_seconds:
+            reasons.append(f"Müdahale sonrası kesintisiz kayıt {text(result['after'] / 60, 1)} dk (<{after_seconds / 60:g} dk)")
         if result['baseline_dpu'] is None or result['baseline_dpu'] <= 0:
             reasons.append('Müdahale öncesi DPU pozitif değil')
         periods = lid_periods(actions)

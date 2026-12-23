@@ -1,0 +1,16 @@
+﻿Deney;Senaryo;Başvuru uygunluğu;15 dk takip uygunluğu;0 sn negatif dizi;120 sn risk olayı;Önce (dk);Sonra (dk);Keşifsel gerekçeler
+1;control;Ön deneme;Ön deneme;0;0;;;Kontrol başlangıcı işaretlenmemiş
+2;control;Ön deneme;Ön deneme;0;0;;;En uzun kesintisiz bölüm 21,8 dk (<30 dk) | Kontrol başlangıcı işaretlenmemiş
+3;lid_open;Ön deneme;Ön deneme;0;0;3.06;2.1;Müdahale öncesi kesintisiz kayıt 3,1 dk (<15 dk) | Müdahale sonrası kesintisiz kayıt 2,1 dk (<15 dk) | Kapak 119 sn açık kalmış (hedef 15 sn)
+4;warm_product;Ön deneme;Ön deneme;0;0;5.46;1.71;Müdahale öncesi kesintisiz kayıt 5,5 dk (<15 dk) | Müdahale sonrası kesintisiz kayıt 1,7 dk (<15 dk) | Kapak açılış/kapanış zamanı kaydedilmemiş | Ürün takip süresi dolmadan çıkarılmış
+5;control;Yetersiz kayıt;Yetersiz kayıt;0;0;;;En uzun kesintisiz bölüm 16,0 dk (<30 dk) | Kontrol başlangıcı işaretlenmemiş
+6;control;Yetersiz kayıt;Yetersiz kayıt;0;0;;;En uzun kesintisiz bölüm 18,2 dk (<30 dk) | Kontrol başlangıcı işaretlenmemiş
+7;control;Yetersiz kayıt;Yetersiz kayıt;0;0;;;"En uzun kesintisiz bölüm 17,3 dk (<30 dk) | Kontrol başlangıcı işaretlenmemiş | Kayıtta 'Kapak açılması' seçilmiş; kontrol olduğunu proje ekibi doğruladı"
+8;lid_open;Ölçümsüz kayıt;Ölçümsüz kayıt;0;0;;;"Hiç ölçüm yok; süre 23 sn"
+9;lid_open;Yetersiz kayıt;Yetersiz kayıt;0;0;2.85;2.65;Müdahale öncesi kesintisiz kayıt 2,9 dk (<15 dk) | Müdahale sonrası kesintisiz kayıt 2,6 dk (<15 dk) | Kapak 27 sn açık kalmış (hedef 15 sn) | Kapak 23 sn açık kalmış (hedef 15 sn) | Aynı denemede kapak 2 kez açılmış
+10;lid_open;Yetersiz kayıt;Yetersiz kayıt;0;0;2.54;12.96;Müdahale öncesi kesintisiz kayıt 2,5 dk (<15 dk) | Müdahale sonrası kesintisiz kayıt 13,0 dk (<15 dk) | Kapak 46 sn açık kalmış (hedef 15 sn) | Aynı denemede kapak 2 kez açılmış
+11;lid_open;Ölçümsüz kayıt;Ölçümsüz kayıt;0;0;;;"Hiç ölçüm yok; süre 31 sn"
+12;lid_open;Yetersiz kayıt;Yetersiz kayıt;1;0;6.82;10.52;Müdahale öncesi kesintisiz kayıt 6,8 dk (<15 dk) | Müdahale sonrası kesintisiz kayıt 10,5 dk (<15 dk) | Kapak 34 sn açık kalmış (hedef 15 sn) | Kapak 81 sn açık kalmış (hedef 15 sn) | Aynı denemede kapak 2 kez açılmış
+13;warm_product;Yetersiz kayıt;Yetersiz kayıt;0;0;1.2;16.61;Müdahale öncesi kesintisiz kayıt 1,2 dk (<15 dk) | Kapak açılış/kapanış zamanı kaydedilmemiş
+14;warm_product;Yetersiz kayıt;Yetersiz kayıt;0;0;1.68;14.49;Müdahale öncesi kesintisiz kayıt 1,7 dk (<15 dk) | Müdahale sonrası kesintisiz kayıt 14,5 dk (<15 dk) | Kapak açılış/kapanış zamanı kaydedilmemiş
+15;warm_product;Yetersiz kayıt;Yetersiz kayıt;0;0;3.47;16.86;Müdahale öncesi kesintisiz kayıt 3,5 dk (<15 dk) | Kapak açılış/kapanış zamanı kaydedilmemiş

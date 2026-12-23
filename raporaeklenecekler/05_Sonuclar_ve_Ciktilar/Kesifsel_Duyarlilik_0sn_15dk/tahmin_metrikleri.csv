@@ -1,0 +1,91 @@
+﻿kapsam;senaryo;dakika;yontem;kayit;etiketsiz;N;TP;TN;FP;FN;accuracy;precision;recall;F1
+dokuz_deneme;tum;5;Güvenlik paylı eşik;20;8;12;0;12;0;0;1.0;;;
+dokuz_deneme;tum;5;Doğrusal eğim;3;3;0;0;0;0;0;;;;
+dokuz_deneme;tum;5;Random Forest;14;6;8;0;8;0;0;1.0;;;
+dokuz_deneme;tum;10;Güvenlik paylı eşik;29;16;13;0;12;0;1;0.923077;;0.0;0.0
+dokuz_deneme;tum;10;Doğrusal eğim;4;4;0;0;0;0;0;;;;
+dokuz_deneme;tum;10;Random Forest;20;15;5;0;4;0;1;0.8;;0.0;0.0
+dokuz_deneme;tum;15;Güvenlik paylı eşik;18;16;2;0;2;0;0;1.0;;;
+dokuz_deneme;tum;15;Doğrusal eğim;2;2;0;0;0;0;0;;;;
+dokuz_deneme;tum;15;Random Forest;2;2;0;0;0;0;0;;;;
+dokuz_deneme;control;5;Güvenlik paylı eşik;7;2;5;0;5;0;0;1.0;;;
+dokuz_deneme;control;5;Doğrusal eğim;1;1;0;0;0;0;0;;;;
+dokuz_deneme;control;5;Random Forest;5;2;3;0;3;0;0;1.0;;;
+dokuz_deneme;control;10;Güvenlik paylı eşik;9;5;4;0;4;0;0;1.0;;;
+dokuz_deneme;control;10;Doğrusal eğim;2;2;0;0;0;0;0;;;;
+dokuz_deneme;control;10;Random Forest;6;4;2;0;2;0;0;1.0;;;
+dokuz_deneme;control;15;Güvenlik paylı eşik;7;6;1;0;1;0;0;1.0;;;
+dokuz_deneme;control;15;Doğrusal eğim;1;1;0;0;0;0;0;;;;
+dokuz_deneme;control;15;Random Forest;1;1;0;0;0;0;0;;;;
+dokuz_deneme;lid_open;5;Güvenlik paylı eşik;5;4;1;0;1;0;0;1.0;;;
+dokuz_deneme;lid_open;5;Doğrusal eğim;0;0;0;0;0;0;0;;;;
+dokuz_deneme;lid_open;5;Random Forest;3;2;1;0;1;0;0;1.0;;;
+dokuz_deneme;lid_open;10;Güvenlik paylı eşik;13;7;6;0;5;0;1;0.833333;;0.0;0.0
+dokuz_deneme;lid_open;10;Doğrusal eğim;1;1;0;0;0;0;0;;;;
+dokuz_deneme;lid_open;10;Random Forest;9;7;2;0;1;0;1;0.5;;0.0;0.0
+dokuz_deneme;lid_open;15;Güvenlik paylı eşik;0;0;0;0;0;0;0;;;;
+dokuz_deneme;lid_open;15;Doğrusal eğim;0;0;0;0;0;0;0;;;;
+dokuz_deneme;lid_open;15;Random Forest;0;0;0;0;0;0;0;;;;
+dokuz_deneme;warm_product;5;Güvenlik paylı eşik;8;2;6;0;6;0;0;1.0;;;
+dokuz_deneme;warm_product;5;Doğrusal eğim;2;2;0;0;0;0;0;;;;
+dokuz_deneme;warm_product;5;Random Forest;6;2;4;0;4;0;0;1.0;;;
+dokuz_deneme;warm_product;10;Güvenlik paylı eşik;7;4;3;0;3;0;0;1.0;;;
+dokuz_deneme;warm_product;10;Doğrusal eğim;1;1;0;0;0;0;0;;;;
+dokuz_deneme;warm_product;10;Random Forest;5;4;1;0;1;0;0;1.0;;;
+dokuz_deneme;warm_product;15;Güvenlik paylı eşik;11;10;1;0;1;0;0;1.0;;;
+dokuz_deneme;warm_product;15;Doğrusal eğim;1;1;0;0;0;0;0;;;;
+dokuz_deneme;warm_product;15;Random Forest;1;1;0;0;0;0;0;;;;
+dokuz_deneme;unclear;5;Güvenlik paylı eşik;0;0;0;0;0;0;0;;;;
+dokuz_deneme;unclear;5;Doğrusal eğim;0;0;0;0;0;0;0;;;;
+dokuz_deneme;unclear;5;Random Forest;0;0;0;0;0;0;0;;;;
+dokuz_deneme;unclear;10;Güvenlik paylı eşik;0;0;0;0;0;0;0;;;;
+dokuz_deneme;unclear;10;Doğrusal eğim;0;0;0;0;0;0;0;;;;
+dokuz_deneme;unclear;10;Random Forest;0;0;0;0;0;0;0;;;;
+dokuz_deneme;unclear;15;Güvenlik paylı eşik;0;0;0;0;0;0;0;;;;
+dokuz_deneme;unclear;15;Doğrusal eğim;0;0;0;0;0;0;0;;;;
+dokuz_deneme;unclear;15;Random Forest;0;0;0;0;0;0;0;;;;
+tum_kayitlar;tum;5;Güvenlik paylı eşik;20;8;12;0;12;0;0;1.0;;;
+tum_kayitlar;tum;5;Doğrusal eğim;3;3;0;0;0;0;0;;;;
+tum_kayitlar;tum;5;Random Forest;14;6;8;0;8;0;0;1.0;;;
+tum_kayitlar;tum;10;Güvenlik paylı eşik;29;16;13;0;12;0;1;0.923077;;0.0;0.0
+tum_kayitlar;tum;10;Doğrusal eğim;4;4;0;0;0;0;0;;;;
+tum_kayitlar;tum;10;Random Forest;20;15;5;0;4;0;1;0.8;;0.0;0.0
+tum_kayitlar;tum;15;Güvenlik paylı eşik;47;35;12;0;12;0;0;1.0;;;
+tum_kayitlar;tum;15;Doğrusal eğim;7;7;0;0;0;0;0;;;;
+tum_kayitlar;tum;15;Random Forest;7;7;0;0;0;0;0;;;;
+tum_kayitlar;control;5;Güvenlik paylı eşik;7;2;5;0;5;0;0;1.0;;;
+tum_kayitlar;control;5;Doğrusal eğim;1;1;0;0;0;0;0;;;;
+tum_kayitlar;control;5;Random Forest;5;2;3;0;3;0;0;1.0;;;
+tum_kayitlar;control;10;Güvenlik paylı eşik;9;5;4;0;4;0;0;1.0;;;
+tum_kayitlar;control;10;Doğrusal eğim;2;2;0;0;0;0;0;;;;
+tum_kayitlar;control;10;Random Forest;6;4;2;0;2;0;0;1.0;;;
+tum_kayitlar;control;15;Güvenlik paylı eşik;29;18;11;0;11;0;0;1.0;;;
+tum_kayitlar;control;15;Doğrusal eğim;6;6;0;0;0;0;0;;;;
+tum_kayitlar;control;15;Random Forest;6;6;0;0;0;0;0;;;;
+tum_kayitlar;lid_open;5;Güvenlik paylı eşik;5;4;1;0;1;0;0;1.0;;;
+tum_kayitlar;lid_open;5;Doğrusal eğim;0;0;0;0;0;0;0;;;;
+tum_kayitlar;lid_open;5;Random Forest;3;2;1;0;1;0;0;1.0;;;
+tum_kayitlar;lid_open;10;Güvenlik paylı eşik;13;7;6;0;5;0;1;0.833333;;0.0;0.0
+tum_kayitlar;lid_open;10;Doğrusal eğim;1;1;0;0;0;0;0;;;;
+tum_kayitlar;lid_open;10;Random Forest;9;7;2;0;1;0;1;0.5;;0.0;0.0
+tum_kayitlar;lid_open;15;Güvenlik paylı eşik;3;3;0;0;0;0;0;;;;
+tum_kayitlar;lid_open;15;Doğrusal eğim;0;0;0;0;0;0;0;;;;
+tum_kayitlar;lid_open;15;Random Forest;0;0;0;0;0;0;0;;;;
+tum_kayitlar;warm_product;5;Güvenlik paylı eşik;8;2;6;0;6;0;0;1.0;;;
+tum_kayitlar;warm_product;5;Doğrusal eğim;2;2;0;0;0;0;0;;;;
+tum_kayitlar;warm_product;5;Random Forest;6;2;4;0;4;0;0;1.0;;;
+tum_kayitlar;warm_product;10;Güvenlik paylı eşik;7;4;3;0;3;0;0;1.0;;;
+tum_kayitlar;warm_product;10;Doğrusal eğim;1;1;0;0;0;0;0;;;;
+tum_kayitlar;warm_product;10;Random Forest;5;4;1;0;1;0;0;1.0;;;
+tum_kayitlar;warm_product;15;Güvenlik paylı eşik;15;14;1;0;1;0;0;1.0;;;
+tum_kayitlar;warm_product;15;Doğrusal eğim;1;1;0;0;0;0;0;;;;
+tum_kayitlar;warm_product;15;Random Forest;1;1;0;0;0;0;0;;;;
+tum_kayitlar;unclear;5;Güvenlik paylı eşik;0;0;0;0;0;0;0;;;;
+tum_kayitlar;unclear;5;Doğrusal eğim;0;0;0;0;0;0;0;;;;
+tum_kayitlar;unclear;5;Random Forest;0;0;0;0;0;0;0;;;;
+tum_kayitlar;unclear;10;Güvenlik paylı eşik;0;0;0;0;0;0;0;;;;
+tum_kayitlar;unclear;10;Doğrusal eğim;0;0;0;0;0;0;0;;;;
+tum_kayitlar;unclear;10;Random Forest;0;0;0;0;0;0;0;;;;
+tum_kayitlar;unclear;15;Güvenlik paylı eşik;0;0;0;0;0;0;0;;;;
+tum_kayitlar;unclear;15;Doğrusal eğim;0;0;0;0;0;0;0;;;;
+tum_kayitlar;unclear;15;Random Forest;0;0;0;0;0;0;0;;;;
