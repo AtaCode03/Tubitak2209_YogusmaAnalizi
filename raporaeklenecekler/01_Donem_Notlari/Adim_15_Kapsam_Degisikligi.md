@@ -15,6 +15,4 @@ Proje ekibi yeni deney ve ek ölçüm yapmama, sonuç raporunu eldeki kayıtlarl
 
 Etkisi: Yöntemlerin erken uyarı başarısına ve ana hipoteze ilişkin sonuç bildirilemez. Rapor veri hazırlama, yöntemlerin T4 üzerindeki karşılaştırması, çalışan ölçüm ve tahmin sistemi ile DPU'nun müdahalelere verdiği tepkiyi sunar.
 
-Gerekçe: [Yeni deney yapılamamasının nedeni proje ekibince yazılacak.]
-
 Danışman görüşü: [Alındığında tarihiyle eklenecek.]

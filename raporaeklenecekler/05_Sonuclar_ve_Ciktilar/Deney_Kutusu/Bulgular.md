@@ -4,6 +4,10 @@ Durum: 23 Aralık 2026. Kaynak: `published/experiments.sqlite3` içindeki 15 den
 
 ## Rapora aktarılabilecek metin
 
+### Özet
+
+Üç senaryonun her birinde üçer olmak üzere dokuz deneme yapılmıştır (kontrol #5, #6, #7; kapak #9, #10, #12; ılık ürün #13, #14, #15). Sistem gerçek sensörlerle ölçüm almış, verileri kaydetmiş ve canlı tahmin üretmiştir. Altı kapak açılmasının tamamında DPU yaklaşık bir dakika içinde 3,3–16,0 °C düşmüştür. Kayıt süreleri başvuruda öngörülen süreleri karşılamadığından ve risk olayı gözlenmediğinden yöntemlerin erken uyarı başarısı değerlendirilememiştir.
+
 ### Kapsam
 
 Başvuruda her senaryodan üç, toplam dokuz ana deneme planlanmıştı. Proje ekibi yeni deney yapmama ve raporu mevcut 15 kayıtla tamamlama kararı almıştır. Mevcut kayıtlar ana deneme koşullarını sağlamadığından deney kutusu çalışması ön deneme olarak sunulmaktadır. Bu bölümde sistemin gerçek sensörlerle çalışması ve DPU'nun kapak açılması ile ılık ürün eklenmesine verdiği tepki gösterilir; yöntemlerin erken uyarı başarısı hakkında sonuç bildirilmez. Kapsam deneyler tamamlandıktan sonra daraltılmıştır, uygunluk koşulları ve risk tanımı değiştirilmemiştir.
