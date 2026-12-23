@@ -1,12 +1,16 @@
 # Deney kutusu bulguları
 
-Durum: 22 Aralık 2026. Kaynak: `published/experiments.sqlite3` içindeki 15 deney. Tablo numaraları `Tablolar.md` dosyasına aittir.
+Durum: 23 Aralık 2026. Kaynak: `published/experiments.sqlite3` içindeki 15 deney. Tablo numaraları `Tablolar.md` dosyasına aittir.
 
 ## Rapora aktarılabilecek metin
 
+### Kapsam
+
+Başvuruda her senaryodan üç, toplam dokuz ana deneme planlanmıştı. Proje ekibi yeni deney yapmama ve raporu mevcut 15 kayıtla tamamlama kararı almıştır. Mevcut kayıtlar ana deneme koşullarını sağlamadığından deney kutusu çalışması ön deneme olarak sunulmaktadır. Bu bölümde sistemin gerçek sensörlerle çalışması ve DPU'nun kapak açılması ile ılık ürün eklenmesine verdiği tepki gösterilir; yöntemlerin erken uyarı başarısı hakkında sonuç bildirilmez. Kapsam deneyler tamamlandıktan sonra daraltılmıştır, uygunluk koşulları ve risk tanımı değiştirilmemiştir.
+
 ### Deneylerin uygunluğu
 
-17–21 Aralık 2026 tarihlerinde 15 deney kaydı açılmıştır. İki kayıtta (#8 ve #11) hiç ölçüm yoktur. İlk dört kayıt ön denemedir. Kalan dokuz kaydın hiçbiri başvuruda ana denemeler için aranan, işlemden önce en az 15 dakika kesintisiz ölçüm ve işlemden sonra en az 20 dakika kayıt koşullarını birlikte sağlamamıştır. Kapak ve ılık ürün denemelerinde işlem öncesi kesintisiz süre en fazla 6,8 dakika, işlem sonrası süre en fazla 16,9 dakikadır. Bu nedenle senaryo başına hedeflenen üç bağımsız tekrar henüz tamamlanmamıştır; uygun ana deneme sayısı her senaryoda sıfırdır (Tablo 1).
+17–21 Aralık 2026 tarihlerinde 15 deney kaydı açılmıştır. İki kayıtta (#8 ve #11) hiç ölçüm yoktur. İlk dört kayıt ön denemedir. Kalan dokuz kaydın hiçbiri başvuruda ana denemeler için aranan, işlemden önce en az 15 dakika kesintisiz ölçüm ve işlemden sonra en az 20 dakika kayıt koşullarını birlikte sağlamamıştır. Kapak ve ılık ürün denemelerinde işlem öncesi kesintisiz süre en fazla 6,8 dakika, işlem sonrası süre en fazla 16,9 dakikadır. Bu nedenle senaryo başına hedeflenen üç bağımsız tekrar tamamlanamamıştır; uygun ana deneme sayısı her senaryoda sıfırdır (Tablo 1).
 
 Kapak açık kalma süreleri 19 ile 119 saniye arasında değişmiş, 15 saniyelik hedef tutturulamamıştır. Ilık ürün denemelerinde kapağın açılış ve kapanış zamanları ile eklenen elmanın başlangıç sıcaklığı kaydedilmemiştir. #7 numaralı deney kontrol denemesidir; kayıt açılırken senaryo yanlışlıkla kapak açılması seçilmiştir ve sonuçları kontrol grubunda verilmiştir. Böylece ana deneme amacıyla üç kontrol kaydı (#5, #6 ve #7) alınmıştır, ancak en uzun kesintisiz bölümleri 16,0, 18,2 ve 17,3 dakikadır; üçü de 35 dakikalık koşulu sağlamamıştır.
 
@@ -24,15 +28,15 @@ Ortak koşul dışında, referans etiketi belirlenebilen 26 eşik ve 6 Random Fo
 
 ### Senaryolar
 
-Kontrol denemelerinde DPU en düşük 6,90 °C, ılık ürün denemelerinde 4,42 °C, kapak denemelerinde −2,89 °C olmuştur. Kapak ve ürün işlemlerinin ardından DPU'da belirgin ve çoğunlukla geri dönen düşüşler görülmüştür (Grafik 2 ve 3). Başlangıç koşulları denemeler arasında farklı olduğundan bu değerler senaryoların etkisini nicel olarak karşılaştırmak için kullanılmamıştır. Üç senaryonun hiçbirinde başarı ölçütü hesaplanamamıştır (Tablo 6).
+Kontrol denemelerinde DPU en düşük 6,90 °C, ılık ürün denemelerinde 4,42 °C, kapak denemelerinde −2,89 °C olmuştur. Ön denemeler dışındaki altı kapak açılmasının tamamında DPU 33–63 saniye içinde en düşük değerine inmiş, düşüş 3,27 ile 16,00 °C arasında olmuştur. Üç ılık ürün denemesinde düşüş 2,59, 2,76 ve 4,35 °C'dir. #13'teki 4,35 °C'lik düşüş üründen yaklaşık 4 dakika sonra, nedeni kayıtlardan belirlenemeyen ani bir değişimle oluştuğundan doğrudan ürüne bağlanamaz (Tablo 9, Grafik 2 ve 3). Ön denemelerden #3'te kapak açılmasının ardından düşüş görülmemiştir. Başlangıç koşulları denemeler arasında farklı olduğundan bu değerler senaryoların etkisini nicel olarak karşılaştırmak için kullanılmamıştır; Tablo 9 betimseldir. Üç senaryonun hiçbirinde başarı ölçütü hesaplanamamıştır (Tablo 6).
 
 ### Sonuç
 
-Mevcut kayıtlar ölçüm, kayıt ve canlı tahmin akışının çalıştığını göstermekte, ancak yöntemlerin erken uyarı başarısını sınamaya yetmemektedir. Bu bulgu ana hipotezi desteklemez veya çürütmez.
+Mevcut kayıtlar ölçüm, kayıt ve canlı tahmin akışının çalıştığını, kapak açılmasının DPU'yu yaklaşık bir dakika içinde belirgin biçimde düşürebildiğini göstermektedir. Yöntemlerin erken uyarı başarısını sınamaya yetmemektedir. Bu bulgu ana hipotezi desteklemez veya çürütmez; hipotez deney kutusunda sınanamamıştır.
 
 ## Ticari depo verisi (deney kutusundan ayrı)
 
-Bağımsız T5 testi yapılmamıştır; depoda T5 sonucu yoktur. Başvuruya göre önce asgari müdahale süresi beş tekrarla ölçülmeli, ardından model ve ayarlar sabitlenmelidir. İkisi de tamamlanmamıştır.
+Bağımsız T5 testi yapılmamıştır; depoda T5 sonucu yoktur. Başvuruda bu test, asgari müdahale süresinin beş tekrarla ölçülmesinden ve ayarların sabitlenmesinden sonra planlanmıştı. Bu adımlar yapılmadığından rapordaki yöntem karşılaştırması T4 doğrulama sonuçlarıyla sınırlıdır.
 
 Aşağıdaki değerler T4 doğrulamasına aittir, bağımsız test sonucu değildir. Kaynak: `03_Tablolar_ve_Kanitlar/Adim_06_T4_parametre_aramasi.json`.
 
@@ -48,7 +52,7 @@ Aşağıdaki değerler T4 doğrulamasına aittir, bağımsız test sonucu değil
 | 15 | Doğrusal eğim | 33 | 1270 | 110 | 0,025 | 0,231 | 0,046 |
 | 15 | Random Forest | 1 | 1 | 142 | 0,500 | 0,007 | 0,014 |
 
-T4'te üç yöntemin F1 skoru da düşüktür. Seçilen Random Forest modelleri 5 ve 10 dakikada hiç uyarı üretmemiştir.
+Ayarlar aynı T4 verisi üzerinde seçildiği için bu değerler bağımsız başarı kanıtı sayılmaz. T4'te üç yöntemin F1 skoru da düşüktür. Seçilen Random Forest modelleri 5 ve 10 dakikada hiç uyarı üretmemiştir.
 
 ## Uygulanan kurallar ve yorum kararları
 
@@ -63,7 +67,9 @@ T4'te üç yöntemin F1 skoru da düşüktür. Seçilen Random Forest modelleri 
 - Asgari müdahale süresi ölçülmediğinden bu süreyi sağlayan uyarı oranı hesaplanamaz. Uyarı olmadığı için gösterim gecikmesi de hesaplanamaz.
 - Sonuçlar sensörlerden hesaplanan risk koşullarını temsil eder, fiziksel damlacık oluşumunu doğrulamaz.
 
-## Yeni denemeler için gerekenler
+## Sonraki çalışmalar için öneriler
+
+Aşağıdakiler bu raporun kapsamında yapılmayacaktır. Çalışma sürdürülürse gerekir.
 
 1. Asgari müdahale süresini beş kez ölçüp model ve ayarları sabitlemek, bütün ana denemelerde seçilen tek tahmin süresini kullanmak.
 2. İşlemden önce en az 15, sonra en az 20 dakika kesintisiz kayıt almak. Birkaç dakika pay bırakmak ortak adım sayısını artırır.

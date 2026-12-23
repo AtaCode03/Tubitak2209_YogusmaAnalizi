@@ -1,0 +1,12 @@
+﻿Deney;Durum;Müdahale;Müdahale zamanı (TR);Önceki son DPU (°C);Sonraki en düşük DPU (°C);Düşüş (°C);En düşük değere kadar geçen süre (sn);Takip sonundaki DPU (°C);Takip süresi (dk)
+3;Ön deneme;Kapak açılması;17.12.2026 15:34:01;10,91;11,23;-0,32;6;11,26;2,1
+4;Ön deneme;Ilık ürün eklenmesi;17.12.2026 15:47:48;11,43;10,36;1,07;22;10,94;1,7
+9;Yetersiz kayıt;Kapak açılması;20.12.2026 23:00:44;12,56;8,97;3,59;39;11,24;2,6
+9;Yetersiz kayıt;Kapak açılması;20.12.2026 23:07:10;10,61;6,92;3,69;33;9,97;3,9
+10;Yetersiz kayıt;Kapak açılması;20.12.2026 23:14:55;9,83;6,51;3,32;38;9,36;5,1
+10;Yetersiz kayıt;Kapak açılması;20.12.2026 23:20:06;9,36;6,08;3,27;47;8,98;7,8
+12;Yetersiz kayıt;Kapak açılması;21.12.2026 22:27:00;15,02;7,23;7,79;51;13,11;8,3
+12;Yetersiz kayıt;Kapak açılması;21.12.2026 22:35:28;13,11;-2,89;16,00;63;-1,77;2,1
+13;Yetersiz kayıt;Ilık ürün eklenmesi;21.12.2026 22:56:53;9,82;5,47;4,35;247;8,88;16,6
+14;Yetersiz kayıt;Ilık ürün eklenmesi;21.12.2026 23:15:47;8,47;5,88;2,59;29;7,91;14,5
+15;Yetersiz kayıt;Ilık ürün eklenmesi;21.12.2026 23:38:32;7,18;4,42;2,76;22;8,47;16,9

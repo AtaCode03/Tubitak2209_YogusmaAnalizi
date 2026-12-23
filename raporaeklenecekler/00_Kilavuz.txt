@@ -6,7 +6,7 @@ Bu klasör sonuç raporu hazırlanırken kullanılacak çalışma notlarını ve
 - Genel Bilgiler: Proje konusu, yürütücü, danışman ve resmî başlangıç/bitiş tarihleri.
 - Giriş / Proje konusu hakkında kısa bilgi: Başvurudaki problem, amaç ve kapsam.
 - Rapor dönemlerinde yapılan çalışmalar: Dönem notları, veri hazırlama tablosu, yazılım diyagramları, uygulama ekranları ve deney düzeneği fotoğrafları.
-- Sonuç: Bağımsız T5 değerlendirmesi ve deney kutusu bulguları elde edildikçe. Ticari depo testi ve deney kutusu sonuçları ayrı sunulur.
+- Sonuç: T4 doğrulama sonuçları ve ön deneme niteliğindeki deney kutusu bulguları. İkisi ayrı sunulur. Bağımsız T5 testi yapılmadığı belirtilir. Başvurudan farklar 01_Donem_Notlari/Adim_15_Kapsam_Degisikligi.md dosyasındadır.
 - Çıktılar: Gerçekleşen yazılım, prototip, varsa yayın ve sunumlar.
 - Harcama kalemleri: Gerçekleşen harcamalar ve belgeleri. Tarih ve imzalar teslim aşamasında tamamlanır.
 

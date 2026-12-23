@@ -88,6 +88,23 @@ def negative_runs(blocks):
             yield dict(run=run, minimum=minimum, confirmed=confirmed, censored=run.end == block[-1].timestamp)
 
 
+def responses(blocks, actions):
+    """Her müdahaleden sonraki en düşük DPU; takip, sonraki müdahalede veya kesintisiz bölümün sonunda biter."""
+    starts = sorted([('open', t) for t, _ in lid_periods(actions)] + [a for a in actions if a[0] in ('add', 'remove')],
+                    key=lambda item: item[1])
+    for index, (kind, start) in enumerate(starts):
+        if kind == 'remove':
+            continue
+        stop = starts[index + 1][1] if index + 1 < len(starts) else float('inf')
+        block = next((b for b in blocks if b[0].timestamp <= start < b[-1].timestamp), ())
+        after = [s for s in block if start < s.timestamp <= stop]
+        if after:
+            before = [s for s in block if s.timestamp <= start][-1]
+            lowest = min(after, key=lambda s: s.dpu)
+            yield dict(kind=kind, start=start, before=before.dpu, lowest=lowest.dpu, delay=lowest.timestamp - start,
+                       last=after[-1].dpu, followed=after[-1].timestamp - start)
+
+
 def suitability(experiment, raw, blocks, actions):
     pilot = experiment['id'] in PILOTS
     scenario, reasons = CONFIRMED_SCENARIOS.get(experiment['id'], experiment['scenario']), []
@@ -344,6 +361,13 @@ def build_tables(analyses, summary, strict, minimum, step):
         sum(r['label'] is not None and r['common'] for a in group for items in a['methods'].values() for r in items))
         for name, value, group in (('2 × medyan + %5 zaman oynaması payı (ana)', known[0], analyses),
                                    ('Tam 2 × medyan', known[1], strict))])
+    names = {'open': 'Kapak açılması', 'add': 'Ilık ürün eklenmesi'}
+    tables['10_mudahale_tepkisi'] = ('Müdahaleden sonra DPU değişimi (betimsel)', ('Deney', 'Durum', 'Müdahale',
+        'Müdahale zamanı (TR)', 'Önceki son DPU (°C)', 'Sonraki en düşük DPU (°C)', 'Düşüş (°C)',
+        'En düşük değere kadar geçen süre (sn)', 'Takip sonundaki DPU (°C)', 'Takip süresi (dk)'),
+        [(a['experiment']['id'], a['suitability']['decision'], names[r['kind']], tr(r['start']), text(r['before']),
+          text(r['lowest']), text(r['before'] - r['lowest']), text(r['delay'], 0), text(r['last']), minutes(r['followed']))
+         for a in analyses for r in responses(a['blocks'], a['actions'])])
     return tables
 
 

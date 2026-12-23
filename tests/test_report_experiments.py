@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from core.contracts import Measurement
 from core.physics import calculate_measurement
-from offline.report_experiments import T4_REPORT, interventions, lid_periods, negative_runs, read_blocks, run
+from offline.report_experiments import T4_REPORT, interventions, lid_periods, negative_runs, read_blocks, responses, run
 from storage.database import connect, initialize
 from storage.repositories import add_measurement
 
@@ -36,6 +36,13 @@ class ReportExperimentsTests(unittest.TestCase):
         self.assertEqual((short['confirmed'], short['censored']), (None, True))
         self.assertFalse(runs([1] + [-1] * 8 + [1])[0]['censored'])
         self.assertEqual(runs([1] + [-1] * 13)[0]['confirmed'], 130)
+
+    def test_response_stops_at_next_action(self):
+        raw = {i * 10: (0, 0, 0, v) for i, v in enumerate((9.0, 8.0, 5.0, 6.0, 1.0, 2.0))}
+        blocks = read_blocks(raw, [], 2.05)[1]
+        first, second = responses(blocks, [('open', 12), ('close', 25), ('open', 35)])
+        self.assertEqual([first[k] for k in ('before', 'lowest', 'delay', 'last', 'followed')], [8, 5, 8, 6, 18])
+        self.assertEqual([second[k] for k in ('before', 'lowest', 'delay', 'last')], [6, 1, 5, 2])
 
     def test_single_lost_packet_is_not_a_gap(self):
         raw = {t: (0, 0, 0, 1) for t in (0, 10, 20, 40.0002, 50, 80, 90)}
